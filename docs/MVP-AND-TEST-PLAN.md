@@ -7,7 +7,21 @@
 
 Demonstrate that a user can process a modest legal case bundle on one device, with traceable document extraction and analysis, while core workflows continue with network access disabled after required application assets and models are installed.
 
-## 2. MVP feature boundary
+## 2. Platform and device boundary
+
+### Included in v1
+- Desktop application for macOS and Windows.
+- macOS Apple Silicon is a priority test target; Intel Mac support is conditional on compatibility and performance results.
+- Windows 11 is a first-class target with documented minimum hardware requirements after testing.
+- Single-device matter processing and storage.
+
+### Deferred
+- iOS and Android applications.
+- Mobile capture companion and phone-to-desktop transfer.
+- Multi-device synchronisation, shared matter access and P2P processing.
+- Linux desktop packaging until macOS and Windows are stable.
+
+## 3. MVP feature boundary
 
 ### Included
 - Local matter creation and management.
@@ -34,7 +48,7 @@ Demonstrate that a user can process a modest legal case bundle on one device, wi
 - Every jurisdiction and every language.
 - Mobile application until desktop workflow is proven.
 
-## 3. Acceptance test corpus
+## 4. Acceptance test corpus
 
 Create a synthetic and/or lawfully usable test corpus with:
 - Born-digital PDF with embedded text.
@@ -51,7 +65,7 @@ Create a synthetic and/or lawfully usable test corpus with:
 
 Do not upload real client-confidential files to external evaluation systems. Use synthetic, public-domain or specifically authorised test data.
 
-## 4. Functional acceptance tests
+## 5. Functional acceptance tests
 
 ### MAT-01 — Matter isolation
 Create two matters with distinct source files. Verify search, retrieval, summaries and indexes for one matter never expose the other matter's content.
@@ -95,7 +109,7 @@ Translate a test passage. Verify original text is unchanged, translation is labe
 ### EXPORT-01 — Explicit export
 Verify no report is exported or shared without a user action and destination confirmation.
 
-## 5. Privacy and security acceptance tests
+## 6. Privacy and security acceptance tests
 
 ### NET-01 — Offline workflow
 After model acquisition, disable network access. Verify import, extraction, OCR, search, analysis and export work within the supported offline scope.
@@ -121,7 +135,7 @@ Attempt cross-matter retrieval using identical or similar terms. Verify no conte
 ### SEC-05 — Interrupted jobs
 Terminate processing during OCR or indexing. Verify originals remain intact and the matter can recover without corrupting the index.
 
-## 6. Performance and hardware tests
+## 7. Performance and hardware tests
 
 Record, do not assume:
 - CPU, GPU, RAM, VRAM, operating system and storage.
@@ -131,13 +145,17 @@ Record, do not assume:
 - Embedding and retrieval latency.
 - Analysis latency by document length.
 - Battery and thermal impact where relevant.
+- Separate macOS Apple Silicon, any supported Intel Mac, and Windows 11 test runs.
+- Model load/inference performance, peak unified memory or RAM/VRAM, and GPU/CPU fallback behaviour per platform.
 - Worker crash and recovery behaviour.
 
 Set numerical performance targets only after measuring representative target hardware.
 
-## 7. Release gates
+## 8. Release gates
 
 A release candidate requires:
+- Core acceptance tests pass on both supported macOS and Windows configurations.
+- Platform-specific privacy and security verification is recorded separately.
 - All critical functional tests pass.
 - No known cross-matter data leakage.
 - No unapproved case-data network egress in the tested configuration.
@@ -148,7 +166,7 @@ A release candidate requires:
 - Known limitations and supported hardware clearly disclosed.
 - Manual legal-professional review of analytical outputs.
 
-## 8. Evaluation discipline
+## 9. Evaluation discipline
 
 - Use a fixed, versioned test corpus.
 - Maintain expected outputs and source references.
@@ -159,7 +177,7 @@ A release candidate requires:
 - Add every confirmed regression as a permanent test.
 - Preserve test logs without retaining confidential case content.
 
-## 9. MVP completion definition
+## 10. MVP completion definition
 
 The MVP is a demonstrable local document-processing workflow with repeatable evidence that:
 1. documents remain local during core processing;
