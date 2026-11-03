@@ -3,7 +3,7 @@
 **Product identity:** LocalJuris  
 **Tagline:** Private Legal Document Intelligence — Processed Locally.  
 **Status:** Draft for product-owner review  
-**Version:** 0.1  
+**Version:** 0.2  
 **Scope:** Product definition and initial technical direction; not an implementation claim.
 
 ## 1. Product definition
@@ -42,7 +42,23 @@ The defining product promise is controlled local processing. LocalJuris must not
 - Translate working copies while preserving the original.
 - Generate a source-linked case document analysis report.
 
-## 4. Non-goals for the first release
+## 4. Platform and device strategy
+
+### Desktop-first release
+- The first release targets **macOS and Windows as first-class desktop platforms**.
+- macOS evaluation must prioritise Apple Silicon; Intel Mac support is conditional on runtime, model and performance testing.
+- Windows evaluation targets supported Windows 11 hardware, with CPU/GPU acceleration treated as hardware-dependent options.
+- Linux is deferred until the macOS and Windows workflows are stable.
+- The desktop/laptop is the authoritative processing and storage device for v1. Documents, OCR, embeddings, prompts, inference, indexes and reports remain within that device's local matter workspace.
+
+### Mobile is deferred
+- iOS and Android applications are not part of v1.
+- Mobile devices are not required for document ingestion, processing, analysis or matter access in v1.
+- A future mobile companion may support document capture, viewing and user-authorised transfer to a paired desktop. It must not introduce mandatory cloud relay, cloud sync or remote inference.
+- Any future device-to-device transfer requires authenticated pairing, encrypted transport, explicit approval on both devices, clear destination-matter selection and temporary-file handling.
+- Multi-device synchronisation, shared matter workspaces and peer-to-peer agent orchestration require a separate threat model and are not implied by future mobile capture.
+
+## 5. Non-goals for the first release
 
 - Replacing a lawyer, legal researcher or qualified translator.
 - Giving definitive legal advice or predicting case outcomes.
@@ -53,7 +69,7 @@ The defining product promise is controlled local processing. LocalJuris must not
 - Peer-to-peer or multi-device agent orchestration.
 - Guaranteed support for every file format, language, jurisdiction or handwriting style.
 
-## 5. User workflow
+## 6. User workflow
 
 1. **Create a local matter:** create a matter workspace with a user-defined name and optional reference.
 2. **Import:** select files or folders. The application copies or references them according to an explicit import choice and records source metadata.
@@ -66,7 +82,7 @@ The defining product promise is controlled local processing. LocalJuris must not
 9. **Verify:** show exact source passages and quality warnings for each material finding.
 10. **Export:** create a report or selected extracts only after the user chooses an export destination.
 
-## 6. Functional requirements
+## 7. Functional requirements
 
 ### FR-01 Matter and file management
 - Create, rename, archive and delete local matter workspaces.
@@ -130,7 +146,7 @@ The defining product promise is controlled local processing. LocalJuris must not
 - Keep secrets and encryption keys out of source code, logs and exported reports.
 - Provide secure deletion guidance and disclose limits imposed by SSD wear levelling, backups and operating-system snapshots.
 
-## 7. Non-functional requirements
+## 8. Non-functional requirements
 
 - **Confidentiality:** case content must not be transmitted in the core offline workflow.
 - **Integrity:** original files remain unchanged; derived artefacts are versioned and traceable.
@@ -141,7 +157,7 @@ The defining product promise is controlled local processing. LocalJuris must not
 - **Portability:** target operating systems and packaging are a decision gate; do not claim cross-platform support until tested.
 - **Auditability:** record local processing events without placing sensitive document content in logs.
 
-## 8. Proposed logical architecture
+## 9. Proposed logical architecture
 
 1. **Desktop user interface:** matter management, document viewer, quality review, search, analysis and export.
 2. **Application service layer:** workflow orchestration, permissions, job queue and cancellation.
@@ -153,7 +169,7 @@ The defining product promise is controlled local processing. LocalJuris must not
 
 The UI and legal intelligence layers must not depend directly on QVAC-specific classes. QVAC-specific code belongs behind the runtime adapter.
 
-## 9. Data model — initial entities
+## 10. Data model — initial entities
 
 - **Matter:** local workspace identity and settings.
 - **SourceDocument:** immutable original file metadata and cryptographic hash.
@@ -167,7 +183,7 @@ The UI and legal intelligence layers must not depend directly on QVAC-specific c
 - **Job:** processing task, status, progress, cancellation and error metadata.
 - **AuditEvent:** local record of user actions and processing events, avoiding document text.
 
-## 10. Confidence and provenance
+## 11. Confidence and provenance
 
 Do not collapse all uncertainty into one score. Track separately:
 - **Extraction reliability:** how accurately source text was read.
@@ -177,7 +193,7 @@ Do not collapse all uncertainty into one score. Track separately:
 
 Every finding should include source document, page, paragraph/region where possible, exact passage, extraction method, quality warnings and any contrary material identified.
 
-## 11. MVP acceptance gates
+## 12. MVP acceptance gates
 
 The MVP is not complete until:
 - A user can create a matter and import supported documents.
@@ -191,15 +207,18 @@ The MVP is not complete until:
 - Export is explicit and user-directed.
 - A repeatable test corpus demonstrates expected behaviour and known limitations.
 
-## 12. Open decisions before implementation
+## 13. Open decisions before implementation
 
-1. Initial desktop operating systems: Windows first, or Windows/macOS/Linux together?
-2. Preferred application shell and programming language.
-3. Whether the first release stores matter data in an encrypted database, encrypted file container, or both.
-4. Supported document formats beyond PDF, DOCX, TXT and images.
-5. Initial language set and OCR language coverage.
-6. Whether model acquisition is user-managed/manual or downloaded through an explicit in-app workflow.
-7. Whether LocalJuris is strictly single-user on one device for v1.
-8. Which QVAC version, models and hardware profiles pass the proof-of-compatibility tests.
+1. Preferred cross-platform desktop application shell and programming language.
+2. Whether the first release stores matter data in an encrypted database, encrypted file container, or both.
+3. Supported document formats beyond PDF, DOCX, TXT and images.
+4. Initial language set and OCR language coverage.
+5. Whether model acquisition is user-managed/manual or downloaded through an explicit in-app workflow.
+6. Minimum supported macOS versions and Apple Silicon/Intel scope after compatibility testing.
+7. Minimum supported Windows 11 hardware profiles and GPU/CPU fallback behaviour.
+8. Which QVAC version, models and hardware profiles pass proof-of-compatibility tests on both macOS and Windows.
+9. Whether a future mobile companion is justified and, if so, its exact transfer-only scope.
+
+No implementation stack should be frozen until these decisions and the QVAC proof of compatibility are reviewed.
 
 No implementation stack should be frozen until these decisions and the QVAC proof of compatibility are reviewed.
