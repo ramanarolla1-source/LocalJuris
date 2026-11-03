@@ -222,3 +222,23 @@ The MVP is not complete until:
 No implementation stack should be frozen until these decisions and the QVAC proof of compatibility are reviewed.
 
 No implementation stack should be frozen until these decisions and the QVAC proof of compatibility are reviewed.
+
+
+## 14. Chronology & Case Intelligence
+
+Chronology is a first-class LocalJuris capability. It has two related views:
+
+1. **Document chronology:** a register ordered by relevant document dates (creation, execution, issue, receipt, filing, service or order date).
+2. **Event chronology:** a matter-wide timeline of events extracted from multiple documents, each linked to its supporting source passage.
+
+Each candidate event should retain its description, event category, original date expression, normalised date or range, date role/type, precision, certainty/status, related entities, extraction method, warnings, review status and one or more source locators (document, page and passage/region where available).
+
+Rules:
+- Never confuse a document date with the date of the event it describes.
+- Preserve conflicting date accounts as separate source-linked assertions; do not silently reconcile them.
+- Preserve original date expressions and do not invent missing precision for partial, relative or undated references.
+- Distinguish machine-extracted candidate events from user-confirmed events.
+- Permit user correction, rejection, merging and annotation with a local audit trail; never alter the original source.
+- Timeline entries and answers to chronology questions must link to supporting passages and disclose uncertainty or incomplete source coverage.
+
+The chronology engine, event data model, deterministic date normalisation and ordering, conflict handling, provenance, filtering and timeline UI belong to LocalJuris. QVAC may assist with candidate event/date extraction and grounded summarisation, but must not own or silently determine the canonical chronology.
