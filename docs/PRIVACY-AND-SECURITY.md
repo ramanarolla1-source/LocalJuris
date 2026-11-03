@@ -146,3 +146,14 @@ LocalJuris cannot protect a document from a compromised operating system, malwar
 Preferred claim before validation: **"Designed for private, local processing; core workflows are intended to operate offline after setup."**
 
 Only after repeatable verification may product language state that specified workflows do not transmit case data. Avoid absolute claims such as "impossible to leak", "100% secure", "zero data egress under all conditions" or "forensically unrecoverable".
+
+
+## Chronology data protection
+
+Extracted events, normalised dates, date conflicts, timeline views, chronology indexes, case-question prompts and answers are confidential matter data, even when they are derived rather than copied verbatim from a source document.
+
+- Keep event records, relationships, indexes, embeddings and chronology query history within the same local matter boundary as source documents.
+- Do not transmit extracted events, date assertions, prompts or timeline summaries to remote services.
+- Preserve provenance from every event to its source passage; a generated timeline must not become a detached substitute for the evidence.
+- Record user corrections, event merges and review decisions locally with an audit trail, without overwriting original files or source extractions.
+- Apply matter isolation, encryption, retention and export controls equally to chronology data and original documents.
