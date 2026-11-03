@@ -1,6 +1,7 @@
 # LocalJuris — Privacy and Security Requirements
 
 **Status:** Draft threat model for review  
+**Platform scope:** macOS and Windows desktop first; mobile companion deferred  
 **Security objective:** Confidential legal materials remain under the user's control and are not transmitted during core local workflows.
 
 ## 1. Security promise and limits
@@ -27,7 +28,25 @@ Core offline operation means that, once the application, models and required dep
 
 Operational metadata can itself reveal sensitive matters. Keep it local by default and exclude case names, document text, prompts and paths from diagnostic logs.
 
-## 3. Threat actors and threat scenarios
+## 3. Device boundary and transfer policy
+
+### Version 1
+- Each matter is processed and stored on one authorised desktop/laptop.
+- No mobile-to-desktop transfer protocol is required for v1; users import files directly on the desktop device.
+- No cross-device sync, remote access, peer-to-peer agent mesh or cloud relay.
+- macOS and Windows must each undergo separate privacy and security verification because their storage, keychain, firewall, logging, backup and runtime behaviours differ.
+
+### Future mobile companion (not v1)
+- Treat the phone as an untrusted external source until paired and authenticated.
+- Require explicit pairing and transfer approval on both devices.
+- Encrypt the transfer channel and authenticate both endpoints.
+- Do not use cloud relay or third-party messaging as a hidden fallback.
+- Display the target matter and destination before import.
+- Define temporary-file retention and deletion on the mobile device.
+- Log the transfer event locally without logging document contents.
+- Re-run threat modelling before introducing mobile capture, local Wi-Fi, USB or other transfer mechanisms.
+
+## 4. Threat actors and threat scenarios
 
 1. **Unintended network egress:** a runtime, model service, update checker, crash reporter or dependency transmits data.
 2. **Malicious document content:** a PDF or office document contains prompt injection, macros, embedded objects, malformed structures or exploit payloads.
@@ -40,7 +59,7 @@ Operational metadata can itself reveal sensitive matters. Keep it local by defau
 9. **Model download substitution:** an unverified model file is downloaded or replaced.
 10. **Cross-matter leakage:** cached prompts, retrieval results or indexes from one matter appear in another.
 
-## 4. Required controls
+## 5. Required controls
 
 ### Network isolation
 - Core processing must not require internet connectivity after assets are installed.
@@ -84,7 +103,7 @@ Operational metadata can itself reveal sensitive matters. Keep it local by defau
 - Never auto-email, upload or share a report.
 - Provide a local audit trail of import, processing, export and deletion actions without recording sensitive content.
 
-## 5. Data lifecycle
+## 6. Data lifecycle
 
 1. **Import:** validate file; calculate hash; record source metadata; do not alter original.
 2. **Processing:** create derived artefacts in the matter's protected workspace.
@@ -93,7 +112,7 @@ Operational metadata can itself reveal sensitive matters. Keep it local by defau
 5. **Export:** user chooses content and destination; warn if destination is outside the protected matter workspace.
 6. **Deletion:** remove matter artefacts and explain limitations from SSD wear levelling, snapshots, OS backups and external copies.
 
-## 6. Privacy verification
+## 7. Privacy verification
 
 Before claiming that LocalJuris does not transmit case data:
 - Run the application with network enabled and inspect outbound connections.
@@ -102,10 +121,12 @@ Before claiming that LocalJuris does not transmit case data:
 - Inspect application logs, crash reports and temporary files.
 - Verify model and worker downloads occur only in the explicit setup phase.
 - Verify no document text, prompts, embeddings or derived data appear in network captures.
-- Repeat tests on each supported OS and runtime configuration.
+- Repeat tests separately on supported macOS and Windows versions, hardware profiles and runtime configurations.
+- Verify macOS Keychain and Windows credential/key-protection integrations independently.
+- Verify OS backup, temporary-file, crash-report and firewall behaviour on each platform.
 - Record test environment, build hash, model version, test cases and results.
 
-## 7. Security acceptance criteria
+## 8. Security acceptance criteria
 
 - No unapproved network egress of case data in tested workflows.
 - Core workflows pass with network disabled after required assets are installed.
@@ -118,7 +139,7 @@ Before claiming that LocalJuris does not transmit case data:
 - Export and deletion require explicit user action.
 - Known limitations are disclosed in product documentation.
 
-## 8. Residual risks and honest product language
+## 9. Residual risks and honest product language
 
 LocalJuris cannot protect a document from a compromised operating system, malware with sufficient privileges, physical access to an unlocked device, screenshots or copies made by an authorised user, or external backups configured outside the application.
 
