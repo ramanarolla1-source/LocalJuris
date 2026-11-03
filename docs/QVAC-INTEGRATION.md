@@ -97,15 +97,32 @@ Test:
 Machine translation must remain a derivative and must not be described as certified translation.
 
 ### Runtime and platform
-Test:
-- Supported OS and hardware.
+Test separately on macOS and Windows:
+- Exact supported OS versions and hardware.
 - Node.js/worker requirements for the selected Python distribution.
 - CPU-only and supported GPU backends.
 - Memory and VRAM use, model loading time and processing speed.
 - Worker startup, shutdown, crash recovery and concurrent jobs.
 - Whether any SDK feature initiates network access.
 
-## 6. Model acquisition and offline operation
+## 6. Platform proof-of-compatibility matrix
+
+The proof must not be considered complete after a successful test on only one operating system.
+
+### macOS
+- Prioritise Apple Silicon and verify the actual Metal/backend support for the selected QVAC release and models.
+- Test memory pressure and unified-memory constraints.
+- Verify worker installation, model loading, OCR, embeddings, translation and inference.
+- Evaluate Intel Mac support separately; do not promise it unless the tested runtime and models support it.
+
+### Windows
+- Test supported Windows 11 configurations.
+- Verify CPU fallback and any supported GPU backend (for example, CUDA or other documented backend) against the exact runtime/model combination.
+- Test memory/VRAM pressure, worker installation and offline operation.
+
+For both platforms, capture OS build, CPU, GPU, memory, driver/runtime, SDK and worker versions, model IDs/hashes, throughput and network traffic.
+
+## 7. Model acquisition and offline operation
 
 Model registry access or model downloads are network activity. Treat initial model acquisition as a distinct setup workflow:
 1. Show the model name, source, size, licence and hash where available.
@@ -118,7 +135,7 @@ Model registry access or model downloads are network activity. Treat initial mod
 
 For high-confidentiality deployments, support manual model import from a trusted source and checksum verification.
 
-## 7. QVAC is not the legal intelligence layer
+## 8. QVAC is not the legal intelligence layer
 
 LocalJuris remains responsible for:
 - Document ingestion and source inventory.
@@ -133,7 +150,7 @@ LocalJuris remains responsible for:
 
 QVAC supplies model/runtime capabilities only. Do not delegate legal conclusions or evidence classification policy to the runtime.
 
-## 8. Proof-of-compatibility milestone
+## 9. Proof-of-compatibility milestone
 
 Create a separate small proof-of-compatibility workspace or test harness before application integration. It should:
 - Pin one QVAC Python SDK/worker release.
@@ -145,9 +162,9 @@ Create a separate small proof-of-compatibility workspace or test harness before 
 - Record exact versions, model IDs, timings, memory use and output quality.
 - Capture network activity and verify no unapproved egress during inference.
 
-The proof passes only if each claimed capability works on the target hardware and with network access disabled after model acquisition.
+The proof passes only if each claimed capability works on at least one declared macOS configuration and one declared Windows configuration, with network access disabled after model acquisition. A capability that passes on one platform but fails on the other must be marked platform-limited, not advertised as cross-platform.
 
-## 9. Reference documentation
+## 10. Reference documentation
 
 - QVAC SDK introduction: https://docs.qvac.tether.io/sdk/
 - QVAC ecosystem: https://docs.qvac.tether.io/ecosystem/
