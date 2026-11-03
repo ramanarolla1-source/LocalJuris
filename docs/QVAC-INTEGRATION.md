@@ -173,3 +173,23 @@ The proof passes only if each claimed capability works on at least one declared 
 - QVAC project: https://github.com/tetherto/qvac
 
 Re-check the live documentation before implementation because SDK APIs, release versions, supported models and platform requirements can change.
+
+
+## 11. Chronology & Case Intelligence — responsibility boundary
+
+Chronology is a LocalJuris application capability, not a QVAC-specific feature.
+
+QVAC may be evaluated for supporting tasks such as candidate date/event extraction, entity extraction, date-expression classification and grounded summarisation. These outputs are unverified candidates and must retain model/runtime metadata and source references.
+
+LocalJuris must own:
+- The canonical event and date-assertion data model.
+- Distinction between document dates and dates of described events.
+- Date normalisation, precision, ranges and timezone handling where applicable.
+- Conflict preservation, user review and confirmation.
+- Event relationships, deterministic ordering and filtering.
+- Source locators, provenance, audit history and matter isolation.
+- Chronology retrieval and citations for questions about the case.
+
+Do not rely on an LLM for final chronological sorting or silent resolution of conflicting dates. The chronology engine must remain usable with another AI provider, deterministic extraction or manual event entry.
+
+Potential adapter operations such as `extract_events(...)` or `classify_date_expression(...)` are optional and must only be implemented if the selected QVAC release demonstrably supports the required behaviour. They are not prerequisites for the LocalJuris chronology engine.
