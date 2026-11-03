@@ -188,3 +188,34 @@ The MVP is a demonstrable local document-processing workflow with repeatable evi
 6. the user controls exports.
 
 Anything not demonstrated remains a planned capability, not a product claim.
+
+
+## 11. Chronology & Case Intelligence — MVP definition and tests
+
+The MVP chronology scope includes:
+- A document register with document-date type labels.
+- Basic extraction of candidate events from supported documents.
+- Preservation of original date expressions and normalised dates where possible.
+- A source-linked event timeline across documents.
+- Date-range and document filters.
+- Visibility of conflicting, partial, approximate and unknown dates.
+- Basic chronology questions answered from retrieved event records with source-linked supporting passages.
+
+Acceptance tests:
+
+### CHRON-01 — Document date versus event date
+Use documents whose creation, execution, issue, receipt and filing dates differ from the events they describe. Verify that date roles are not confused.
+
+### CHRON-02 — Event provenance
+Verify every material timeline entry links to the correct source file, page and supporting passage. Unsupported events must be flagged or excluded.
+
+### CHRON-03 — Conflicting and uncertain dates
+Include conflicting dates, partial dates, date ranges, relative dates and undated references. Verify conflicts remain visible and missing precision is never invented.
+
+### CHRON-04 — Deterministic ordering and filters
+Verify chronological ordering and date-range/document filters. Unknown or unresolved dates must not be assigned invented positions.
+
+### CHRON-05 — Ask the Case
+Ask questions about event sequence and a specified date range. Verify answers are grounded in event records and source passages, distinguish source statements from inference, and disclose incomplete source coverage.
+
+Chronology records and answers must also pass the existing matter-isolation, offline-operation, no-egress, source-traceability and export-control tests. Audio/video chronology remains future scope and is not part of this MVP.
