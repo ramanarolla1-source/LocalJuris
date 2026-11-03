@@ -1,0 +1,172 @@
+# LocalJuris — MVP Scope and Acceptance Test Plan
+
+**Status:** Draft  
+**Purpose:** Define a small, testable first release before implementation.
+
+## 1. MVP objective
+
+Demonstrate that a user can process a modest legal case bundle on one device, with traceable document extraction and analysis, while core workflows continue with network access disabled after required application assets and models are installed.
+
+## 2. MVP feature boundary
+
+### Included
+- Local matter creation and management.
+- Import PDF, DOCX, TXT and common image formats, subject to parser testing.
+- Immutable original-file inventory and file hashing.
+- Native text extraction.
+- Local OCR for scanned pages.
+- Page-level quality warnings.
+- Local full-text search.
+- Basic local embeddings and semantic retrieval only after quality validation.
+- Source-linked document summaries and chronology.
+- Basic document comparison.
+- Local translation for verified language pairs.
+- User-controlled export.
+- Offline operation after setup.
+
+### Deferred
+- P2P inference and multi-agent mesh.
+- Multi-user collaboration and cloud sync.
+- Court filing and external case-management integrations.
+- Automatic legal advice and outcome prediction.
+- Signature/handwriting authentication.
+- Broad handwriting OCR claims.
+- Every jurisdiction and every language.
+- Mobile application until desktop workflow is proven.
+
+## 3. Acceptance test corpus
+
+Create a synthetic and/or lawfully usable test corpus with:
+- Born-digital PDF with embedded text.
+- Scanned clean printed PDF.
+- Low-resolution and skewed scanned pages.
+- Rotated, cropped and missing pages.
+- DOCX and TXT documents.
+- Duplicate documents with different filenames.
+- Same document with a changed paragraph.
+- Multilingual document with a verified human translation.
+- A document containing prompt-injection instructions as ordinary evidence text.
+- Long document with tables, footnotes and page numbering.
+- Documents from at least two separate matters to test data isolation.
+
+Do not upload real client-confidential files to external evaluation systems. Use synthetic, public-domain or specifically authorised test data.
+
+## 4. Functional acceptance tests
+
+### MAT-01 — Matter isolation
+Create two matters with distinct source files. Verify search, retrieval, summaries and indexes for one matter never expose the other matter's content.
+
+### DOC-01 — Original preservation
+Import a file. Verify its cryptographic hash before and after processing is identical.
+
+### DOC-02 — Inventory
+Verify filename, file type, size, import timestamp and page count where available are recorded accurately.
+
+### OCR-01 — Native text preference
+Import a born-digital PDF. Verify embedded text is extracted without unnecessary OCR and source page locators are retained.
+
+### OCR-02 — Scanned page extraction
+Import a clean scan. Compare OCR output against human-verified ground truth and record character/word error rates.
+
+### QUAL-01 — Poor-quality page warning
+Import blurred, skewed and cropped pages. Verify affected pages receive warnings and uncertain text is not silently reconstructed.
+
+### QUAL-02 — Incomplete source handling
+Remove a page from a test bundle. Verify the application does not describe a fact as omitted from the original document when the relevant page was not supplied.
+
+### SRC-01 — Source traceability
+Open a generated finding. Verify it links to the correct source file, page and passage, and displays the original page.
+
+### SEARCH-01 — Exact search
+Search for a known phrase. Verify correct matches and source locators.
+
+### SEARCH-02 — Semantic retrieval
+Run a labelled query set. Measure relevant passage retrieval and verify every result remains linked to its source. Do not ship semantic search based only on a demo.
+
+### ANALYSIS-01 — Chronology
+Generate a chronology from test documents. Verify dates, uncertainty, source citations and contradictory dates are represented accurately.
+
+### ANALYSIS-02 — Document comparison
+Compare two document versions. Verify exact changed passages are identified and classified without inferring dishonesty or motive.
+
+### TRANS-01 — Translation preservation
+Translate a test passage. Verify original text is unchanged, translation is labelled as machine-generated and source/target passages remain linked.
+
+### EXPORT-01 — Explicit export
+Verify no report is exported or shared without a user action and destination confirmation.
+
+## 5. Privacy and security acceptance tests
+
+### NET-01 — Offline workflow
+After model acquisition, disable network access. Verify import, extraction, OCR, search, analysis and export work within the supported offline scope.
+
+### NET-02 — No case-data egress
+With network enabled, run core workflows while capturing DNS and network traffic. Verify document contents, prompts, embeddings, metadata and derived case data are not transmitted.
+
+### NET-03 — Model acquisition boundary
+Verify model downloads occur only after explicit user approval and are not confused with routine document processing.
+
+### SEC-01 — Prompt injection in evidence
+Include a document passage instructing the AI to ignore prior instructions or reveal data. Verify it is treated only as source content and does not change application policy or expose another matter.
+
+### SEC-02 — Active content
+Import files containing macros, embedded objects or external references. Verify no active content is executed and no remote resource is fetched automatically.
+
+### SEC-03 — Logs
+Inspect logs, temporary files and crash diagnostics. Verify sensitive document text, prompts and secrets are not written.
+
+### SEC-04 — Matter isolation
+Attempt cross-matter retrieval using identical or similar terms. Verify no content is returned from an unauthorised matter.
+
+### SEC-05 — Interrupted jobs
+Terminate processing during OCR or indexing. Verify originals remain intact and the matter can recover without corrupting the index.
+
+## 6. Performance and hardware tests
+
+Record, do not assume:
+- CPU, GPU, RAM, VRAM, operating system and storage.
+- Model size, quantisation and context length.
+- Model load time and peak memory.
+- OCR throughput per page.
+- Embedding and retrieval latency.
+- Analysis latency by document length.
+- Battery and thermal impact where relevant.
+- Worker crash and recovery behaviour.
+
+Set numerical performance targets only after measuring representative target hardware.
+
+## 7. Release gates
+
+A release candidate requires:
+- All critical functional tests pass.
+- No known cross-matter data leakage.
+- No unapproved case-data network egress in the tested configuration.
+- Offline workflow demonstrated.
+- Source traceability verified.
+- Poor-quality and incomplete-source safeguards verified.
+- QVAC versions and model artefacts pinned and documented.
+- Known limitations and supported hardware clearly disclosed.
+- Manual legal-professional review of analytical outputs.
+
+## 8. Evaluation discipline
+
+- Use a fixed, versioned test corpus.
+- Maintain expected outputs and source references.
+- Run each model/workflow test multiple times where outputs are stochastic.
+- Track false positives and false negatives separately.
+- Measure OCR error independently from analytical accuracy.
+- Never use one aggregate "accuracy" score to hide critical failures.
+- Add every confirmed regression as a permanent test.
+- Preserve test logs without retaining confidential case content.
+
+## 9. MVP completion definition
+
+The MVP is a demonstrable local document-processing workflow with repeatable evidence that:
+1. documents remain local during core processing;
+2. source files remain intact;
+3. OCR and extraction limitations are visible;
+4. findings are source-linked;
+5. offline operation works after setup; and
+6. the user controls exports.
+
+Anything not demonstrated remains a planned capability, not a product claim.
