@@ -22,6 +22,26 @@
     {matter:"recovery",date:"2026-04-30",title:"Resignation date",source:"Resignation letter · sample",detail:"Illustrative employment event; source must be verified."}
   ];
   const $ = id => document.getElementById(id);
+  async function loadAmazonDemo(){
+    const buttons=["loadAmazonDemo","loadAmazonDemoList"].map($).filter(Boolean);
+    buttons.forEach(b=>{b.disabled=true;b.textContent="Loading case…";});
+    try{
+      const response=await fetch("./demo-cases/amazon-consumer-demo.json",{cache:"no-store"});
+      if(!response.ok) throw new Error("The demo case file was not found in the deployed site (HTTP "+response.status+").");
+      const data=await response.json();
+      if(matters.some(m=>m.id===data.fixture_id)){showView("matters");alert("The Amazon test matter is already loaded in this page session.");return;}
+      const m={id:data.fixture_id,name:data.matter.name,ref:data.matter.reference,type:data.matter.type,status:"Demo case",docs:data.documents.length,updated:"Loaded from repository fixture"};
+      matters.unshift(m);
+      data.documents.forEach(d=>documents.unshift({name:d.name,matter:m.name,type:d.category,date:d.date||"Date not specified",source:d.source+" · "+d.note}));
+      data.events.forEach(e=>events.push({matter:data.fixture_id,date:e.date,title:e.title,source:e.source+" · "+e.status,detail:e.detail}));
+      const option=document.createElement("option");option.value=data.fixture_id;option.textContent=m.name;$("timelineMatter").appendChild(option);
+      $("matterCount").textContent=String(matters.length).padStart(2,"0");
+      $("documentCount").textContent=String(documents.length).padStart(2,"0");
+      renderOverview();renderMatters();renderDocuments();$("timelineMatter").value=data.fixture_id;renderTimeline();showView("matters");
+      alert("Amazon demo case loaded from the GitHub repository fixture. This is synthetic, anonymised test data; original documents are not included.");
+    }catch(err){alert("Could not load the Amazon demo case: "+err.message);}
+    finally{buttons.forEach(b=>{b.disabled=false;b.textContent="Load Amazon test case";});}
+  }
   const esc = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   function showView(name){
     document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
@@ -57,6 +77,7 @@
   const matterDialog=$("matterDialog"), eventDialog=$("eventDialog");
   function openMatter(){ $("matterForm").reset();matterDialog.showModal(); }
   ["newMatter","newMatterTop","newMatterList"].forEach(id=>$(id).addEventListener("click",openMatter));
+  ["loadAmazonDemo","loadAmazonDemoList"].forEach(id=>{if($(id))$(id).addEventListener("click",loadAmazonDemo);});
   $("matterForm").addEventListener("submit",e=>{
     if(e.submitter && e.submitter.id!=="saveMatter")return;
     e.preventDefault();
