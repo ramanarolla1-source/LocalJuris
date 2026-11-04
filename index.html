@@ -62,7 +62,7 @@
       <section class="view" id="view-documents">
         <div class="page-heading"><div><p class="eyebrow">SOURCE MATERIAL</p><h1>Documents</h1><p class="muted">A document inventory for each matter, with source traceability.</p></div></div>
         <div class="upload-panel"><div class="upload-symbol">＋</div><div><strong>Add documents to preview the inventory</strong><p>Choose files to see their names and basic file details in this browser session only.</p><small>Prototype only · files are not uploaded or stored · no OCR or extraction</small></div><label class="button button-primary file-button">Choose files<input type="file" id="fileInput" multiple></label></div>
-        <div class="toolbar"><input id="documentSearch" type="search" placeholder="Search document inventory…" aria-label="Search documents"><span class="muted">Sample records</span></div>
+        <div class="toolbar"><input id="documentSearch" type="search" placeholder="Search document inventory…" aria-label="Search documents"><select id="documentMatterFilter" aria-label="Filter documents by matter"><option value="all">All matters</option><option value="property">Property dispute — Dhanalakshmi</option><option value="recovery">Recovery — Venkatesh</option></select><span class="muted">Sample records</span></div>
         <div class="table-wrap"><table><thead><tr><th>Document</th><th>Matter</th><th>Type</th><th>Date</th><th>Source</th></tr></thead><tbody id="documentRows"></tbody></table></div>
         <p class="helper-note" id="fileNote">Sample entries are illustrative. Selected file names remain in this page's memory and disappear when the page is refreshed.</p>
       </section>
