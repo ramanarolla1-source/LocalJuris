@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102b2b">
+  <meta name="description" content="LocalJuris — Private Legal Document Intelligence.">
+  <title>LocalJuris — Legal workspace</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="LocalJuris home">
+        <span class="brand-mark">LJ</span>
+        <span><strong>LocalJuris</strong><small>PRIVATE LEGAL INTELLIGENCE</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span>▦</span> Overview</button>
+        <button class="nav-item" data-view="matters"><span>▤</span> Matters</button>
+        <button class="nav-item" data-view="documents"><span>▧</span> Documents</button>
+        <button class="nav-item" data-view="chronology"><span>◷</span> Chronology</button>
+        <button class="nav-item" data-view="case-intelligence"><span>⌕</span> Case intelligence</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><span class="privacy-dot"></span><div><strong>Prototype mode</strong><small>No server-side document processing</small></div></div>
+        <div class="profile"><div class="avatar">EV</div><div><strong>Legal workspace</strong><small>LocalJuris preview</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">LJ</span><strong>LocalJuris</strong></div>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Overview</strong></div>
+        <div class="top-actions"><span class="status-pill"><i></i> Prototype</span><button class="button button-primary" id="newMatterTop">＋ New matter</button></div>
+      </header>
+
+      <div class="notice"><strong>Prototype notice</strong><span>This is an interface preview. Do not add confidential client documents yet. Secure local storage, extraction, OCR and AI processing are not implemented.</span></div>
+
+      <section class="view active" id="view-overview">
+        <div class="page-heading"><div><p class="eyebrow">YOUR LEGAL WORKSPACE</p><h1>Good morning.</h1><p class="muted">A structured view of matters, documents and case events.</p></div><button class="button button-primary" id="newMatter">＋ Create matter</button></div>
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-label">Active matters</span><strong id="matterCount">02</strong><small>Across your workspace</small></article>
+          <article class="stat-card"><span class="stat-label">Documents indexed</span><strong id="documentCount">08</strong><small>Sample records only</small></article>
+          <article class="stat-card"><span class="stat-label">Timeline events</span><strong>06</strong><small>Across sample matters</small></article>
+          <article class="stat-card"><span class="stat-label">Review status</span><strong class="stat-word">In progress</strong><small>Prototype data</small></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel"><div class="panel-heading"><div><h2>Recent matters</h2><p>Continue working on a matter</p></div><button class="text-button" data-go="matters">View all →</button></div><div id="recentMatters" class="matter-list"></div></section>
+          <section class="panel"><div class="panel-heading"><div><h2>Recent activity</h2><p>Illustrative case events</p></div><button class="text-button" data-go="chronology">Open chronology →</button></div><div class="activity-list"><div class="activity"><span class="activity-icon">▧</span><div><strong>Sale deed added</strong><small>Property dispute · 12 Aug 2026</small></div></div><div class="activity"><span class="activity-icon">◷</span><div><strong>Notice issued</strong><small>Recovery matter · 04 Jul 2026</small></div></div><div class="activity"><span class="activity-icon">⌕</span><div><strong>Evidence review pending</strong><small>Property dispute · 21 Jun 2026</small></div></div></div></section>
+        </div>
+        <section class="panel workflow-panel"><div class="panel-heading"><div><h2>Legal document workflow</h2><p>From source material to structured case understanding</p></div></div><div class="workflow"><div><b>01</b><strong>Import</strong><small>Bring documents into a matter</small></div><span>→</span><div><b>02</b><strong>Inspect</strong><small>Review quality and source details</small></div><span>→</span><div><b>03</b><strong>Organise</strong><small>Build chronology and evidence links</small></div><span>→</span><div><b>04</b><strong>Analyse</strong><small>Prepare case intelligence</small></div></div></section>
+      </section>
+
+      <section class="view" id="view-matters">
+        <div class="page-heading"><div><p class="eyebrow">CASE MANAGEMENT</p><h1>Matters</h1><p class="muted">Keep case materials and analysis organised by matter.</p></div><button class="button button-primary" id="newMatterList">＋ Create matter</button></div>
+        <div class="toolbar"><input id="matterSearch" type="search" placeholder="Search matters…" aria-label="Search matters"><span class="muted" id="matterTotal">2 matters</span></div>
+        <div id="matterGrid" class="matter-grid"></div>
+      </section>
+
+      <section class="view" id="view-documents">
+        <div class="page-heading"><div><p class="eyebrow">SOURCE MATERIAL</p><h1>Documents</h1><p class="muted">A document inventory for each matter, with source traceability.</p></div></div>
+        <div class="upload-panel"><div class="upload-symbol">＋</div><div><strong>Add documents to preview the inventory</strong><p>Choose files to see their names and basic file details in this browser session only.</p><small>Prototype only · files are not uploaded or stored · no OCR or extraction</small></div><label class="button button-primary file-button">Choose files<input type="file" id="fileInput" multiple></label></div>
+        <div class="toolbar"><input id="documentSearch" type="search" placeholder="Search document inventory…" aria-label="Search documents"><span class="muted">Sample records</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Document</th><th>Matter</th><th>Type</th><th>Date</th><th>Source</th></tr></thead><tbody id="documentRows"></tbody></table></div>
+        <p class="helper-note" id="fileNote">Sample entries are illustrative. Selected file names remain in this page's memory and disappear when the page is refreshed.</p>
+      </section>
+
+      <section class="view" id="view-chronology">
+        <div class="page-heading"><div><p class="eyebrow">EVENT ANALYSIS</p><h1>Chronology</h1><p class="muted">Arrange material events in date order and trace each event to its source.</p></div><button class="button button-secondary" id="addEvent">＋ Add event</button></div>
+        <div class="filter-row"><select id="timelineMatter" aria-label="Filter chronology"><option value="all">All matters</option><option value="property">Property dispute — Dhanalakshmi</option><option value="recovery">Recovery — Venkatesh</option></select><span class="muted">Illustrative timeline</span></div>
+        <div id="timeline" class="timeline"></div>
+      </section>
+
+      <section class="view" id="view-case-intelligence">
+        <div class="page-heading"><div><p class="eyebrow">STRUCTURED CASE REVIEW</p><h1>Case intelligence</h1><p class="muted">A workspace for questions, issues, evidence and gaps — not automated legal advice.</p></div></div>
+        <div class="intelligence-grid">
+          <section class="panel"><div class="panel-heading"><div><h2>Ask the case</h2><p>Demonstration interface · no AI connected</p></div><span class="tag">Preview</span></div><div class="chat-empty"><div class="chat-mark">⌕</div><strong>Start with a case question</strong><p>Examples: “What events occurred before the sale deed?” or “Which documents refer to possession?”</p></div><form id="questionForm" class="question-form"><input id="caseQuestion" placeholder="Ask a question about this matter…" aria-label="Case question"><button class="button button-primary">Send</button></form><div id="questionResult" class="question-result" aria-live="polite"></div></section>
+          <section class="panel"><div class="panel-heading"><div><h2>Review checklist</h2><p>Illustrative matter review controls</p></div></div><div class="check-list"><label><input type="checkbox"> Verify document completeness</label><label><input type="checkbox"> Check date and party consistency</label><label><input type="checkbox"> Identify disputed factual issues</label><label><input type="checkbox"> Link each event to its source</label><label><input type="checkbox"> Record missing evidence</label></div></section>
+        </div>
+        <section class="panel intelligence-note"><h2>Design principle</h2><p>Every extracted fact should remain linked to its originating document and page. AI-generated summaries must be distinguishable from source text, and uncertainty or missing material must be visible to the reviewer.</p></section>
+      </section>
+      <footer>LocalJuris <span>·</span> Private Legal Document Intelligence <span>·</span> Preview build</footer>
+    </main>
+  </div>
+  <dialog id="matterDialog"><form method="dialog" id="matterForm"><div class="dialog-head"><div><p class="eyebrow">WORKSPACE SETUP</p><h2>Create a matter</h2></div><button class="close-button" aria-label="Close">×</button></div><label>Matter name<input id="matterName" required maxlength="90" placeholder="e.g. Property dispute — A v. B"></label><label>Case reference <span class="optional">(optional)</span><input id="matterRef" maxlength="60" placeholder="e.g. O.S. No. 123/2026"></label><label>Matter type<select id="matterType"><option>Civil</option><option>Criminal</option><option>Commercial</option><option>Consumer</option><option>Recovery</option><option>Other</option></select></label><div class="dialog-actions"><button class="button button-secondary" value="cancel">Cancel</button><button class="button button-primary" id="saveMatter" value="default">Create matter</button></div></form></dialog>
+  <dialog id="eventDialog"><form method="dialog" id="eventForm"><div class="dialog-head"><div><p class="eyebrow">CHRONOLOGY</p><h2>Add an event</h2></div><button class="close-button" aria-label="Close">×</button></div><label>Event description<input id="eventDescription" required maxlength="140" placeholder="Describe the event"></label><label>Event date<input id="eventDate" type="date" required></label><label>Related matter<select id="eventMatter"><option value="property">Property dispute — Dhanalakshmi</option><option value="recovery">Recovery — Venkatesh</option></select></label><label>Source reference <span class="optional">(optional)</span><input id="eventSource" maxlength="100" placeholder="Document name / page"></label><div class="dialog-actions"><button class="button button-secondary" value="cancel">Cancel</button><button class="button button-primary" id="saveEvent" value="default">Add event</button></div></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
