@@ -4,14 +4,14 @@
     {id:"recovery",name:"Recovery — Venkatesh",ref:"Employment dues and gratuity",type:"Recovery",status:"Review",docs:3,updated:"Updated 04 Jul 2026"}
   ];
   const documents = [
-    {name:"Registered Sale Deed",matter:"Property dispute — Dhanalakshmi",type:"Sale deed",date:"12 Aug 2026",source:"Document No. 5059/2017"},
-    {name:"Subsequent Sale Deed",matter:"Property dispute — Dhanalakshmi",type:"Sale deed",date:"18 Mar 2024",source:"Document No. 1087/2024"},
+    {name:"Registered Sale Deed",matterId:"property",matter:"Property dispute — Dhanalakshmi",type:"Sale deed",date:"12 Aug 2026",source:"Document No. 5059/2017"},
+    {name:"Subsequent Sale Deed",matterId:"property",matter:"Property dispute — Dhanalakshmi",type:"Sale deed",date:"18 Mar 2024",source:"Document No. 1087/2024"},
     {name:"Subsequent Sale Deed",matter:"Property dispute — Dhanalakshmi",type:"Sale deed",date:"18 Mar 2024",source:"Document No. 1088/2024"},
-    {name:"Representation",matter:"Property dispute — Dhanalakshmi",type:"Representation",date:"02 Jun 2026",source:"Office copy · illustrative"},
-    {name:"Pahani Patrika",matter:"Property dispute — Dhanalakshmi",type:"Revenue record",date:"15 May 2026",source:"Fasli 1425 · illustrative"},
-    {name:"Resignation Letter",matter:"Recovery — Venkatesh",type:"Employment record",date:"30 Apr 2026",source:"Office copy · illustrative"},
-    {name:"Salary Statement",matter:"Recovery — Venkatesh",type:"Financial record",date:"30 Apr 2026",source:"Employer record · illustrative"},
-    {name:"Legal Notice",matter:"Recovery — Venkatesh",type:"Notice",date:"04 Jul 2026",source:"Dispatch record · illustrative"}
+    {name:"Representation",matterId:"property",matter:"Property dispute — Dhanalakshmi",type:"Representation",date:"02 Jun 2026",source:"Office copy · illustrative"},
+    {name:"Pahani Patrika",matterId:"property",matter:"Property dispute — Dhanalakshmi",type:"Revenue record",date:"15 May 2026",source:"Fasli 1425 · illustrative"},
+    {name:"Resignation Letter",matterId:"recovery",matter:"Recovery — Venkatesh",type:"Employment record",date:"30 Apr 2026",source:"Office copy · illustrative"},
+    {name:"Salary Statement",matterId:"recovery",matter:"Recovery — Venkatesh",type:"Financial record",date:"30 Apr 2026",source:"Employer record · illustrative"},
+    {name:"Legal Notice",matterId:"recovery",matter:"Recovery — Venkatesh",type:"Notice",date:"04 Jul 2026",source:"Dispatch record · illustrative"}
   ];
   const events = [
     {matter:"property",date:"2026-08-12",title:"Registered sale deed identified",source:"Document No. 5059/2017 · sample record",detail:"Illustrative event entered for chronology preview."},
@@ -32,9 +32,10 @@
       if(matters.some(m=>m.id===data.fixture_id)){showView("matters");alert("The Amazon test matter is already loaded in this page session.");return;}
       const m={id:data.fixture_id,name:data.matter.name,ref:data.matter.reference,type:data.matter.type,status:"Demo case",docs:data.documents.length,updated:"Loaded from repository fixture"};
       matters.unshift(m);
-      data.documents.forEach(d=>documents.unshift({name:d.name,matter:m.name,type:d.category,date:d.date||"Date not specified",source:d.source+" · "+d.note}));
+      data.documents.forEach(d=>documents.unshift({name:d.name,matterId:data.fixture_id,matter:m.name,type:d.category,date:d.date||"Date not specified",source:d.source+" · "+d.note}));
       data.events.forEach(e=>events.push({matter:data.fixture_id,date:e.date,title:e.title,source:e.source+" · "+e.status,detail:e.detail}));
       const option=document.createElement("option");option.value=data.fixture_id;option.textContent=m.name;$("timelineMatter").appendChild(option);
+      const documentOption=document.createElement("option");documentOption.value=data.fixture_id;documentOption.textContent=m.name;$("documentMatterFilter").appendChild(documentOption);
       $("matterCount").textContent=String(matters.length).padStart(2,"0");
       $("documentCount").textContent=String(documents.length).padStart(2,"0");
       renderOverview();renderMatters();renderDocuments();$("timelineMatter").value=data.fixture_id;renderTimeline();showView("matters");
@@ -61,11 +62,12 @@
     const list=matters.filter(m=>(m.name+" "+m.ref+" "+m.type).toLowerCase().includes(q));
     $("matterTotal").textContent=list.length+" matters";
     $("matterGrid").innerHTML=list.length?list.map(m=>'<article class="matter-card"><h3>'+esc(m.name)+'</h3><p>'+esc(m.ref||"No case reference added")+'</p><div class="card-foot"><span>'+esc(m.type)+' · '+m.docs+' documents</span><button data-open-matter="'+m.id+'">Open matter →</button></div></article>').join(""):'<div class="panel muted">No matters match your search.</div>';
-    document.querySelectorAll("[data-open-matter]").forEach(b=>b.addEventListener("click",()=>{showView("documents");$("documentSearch").value=b.dataset.openMatter==="property"?"Property":"Recovery";renderDocuments();}));
+    document.querySelectorAll("[data-open-matter]").forEach(b=>b.addEventListener("click",()=>{showView("documents");$("documentSearch").value="";$("documentMatterFilter").value=b.dataset.openMatter;renderDocuments();}));
   }
   function renderDocuments(){
     const q=($("documentSearch").value||"").toLowerCase();
-    const list=documents.filter(d=>(d.name+" "+d.matter+" "+d.type+" "+d.source).toLowerCase().includes(q));
+    const selectedMatter=$("documentMatterFilter").value;
+    const list=documents.filter(d=>(selectedMatter==="all"||d.matterId===selectedMatter)&&(d.name+" "+d.matter+" "+d.type+" "+d.source).toLowerCase().includes(q));
     $("documentRows").innerHTML=list.map(d=>'<tr><td>'+esc(d.name)+'</td><td>'+esc(d.matter)+'</td><td>'+esc(d.type)+'</td><td>'+esc(d.date)+'</td><td>'+esc(d.source)+'</td></tr>').join("")||'<tr><td colspan="5">No matching documents.</td></tr>';
     $("documentCount").textContent=String(documents.length).padStart(2,"0");
   }
@@ -87,6 +89,7 @@
   });
   $("matterSearch").addEventListener("input",renderMatters);
   $("documentSearch").addEventListener("input",renderDocuments);
+  $("documentMatterFilter").addEventListener("change",renderDocuments);
   $("timelineMatter").addEventListener("change",renderTimeline);
   $("fileInput").addEventListener("change",e=>{
     const selected=Array.from(e.target.files||[]);
