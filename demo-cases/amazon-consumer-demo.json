@@ -1,0 +1,168 @@
+{
+  "fixture_id": "amazon-consumer-demo-001",
+  "fixture_type": "synthetic_redacted_test_case",
+  "notice": "Anonymised test fixture derived from the user's Amazon consumer-dispute materials. It is not an original pleading or evidentiary record. Original files are not included.",
+  "matter": {
+    "name": "Amazon — Defective PunnkFunnk K20 Gaming Headset",
+    "reference": "Amazon Order ID: [REDACTED TEST REFERENCE]",
+    "type": "Consumer",
+    "status": "Test matter",
+    "complainant": "Complainant (anonymised)",
+    "opposite_parties": [
+      "Amazon Seller Services Private Limited",
+      "IRC Innovations (seller)"
+    ],
+    "product": "PunnkFunnk K20 Gaming Wired Over-Ear Headset with Microphone",
+    "amount_inr": 1199,
+    "summary": "Consumer dispute concerning an allegedly unsealed headset with a non-working microphone, disputed refund handling, an attempted replacement, a disputed delivery attempt, seller/manufacturer support issues, and alleged loss of a time-sensitive remote-work opportunity."
+  },
+  "documents": [
+    {
+      "name": "Consumer Complaint",
+      "category": "Pleading",
+      "date": "2026-10-29",
+      "source": "Synthetic metadata based on uploaded complaint",
+      "note": "Contains allegations and relief claimed; not the original pleading."
+    },
+    {
+      "name": "Synopsis and List of Dates",
+      "category": "Pleading support",
+      "date": "2026-09-10",
+      "source": "Synthetic metadata based on uploaded synopsis",
+      "note": "Contains the complainant's asserted chronology."
+    },
+    {
+      "name": "Amazon Tax Invoice and Order Confirmation",
+      "category": "Transaction record",
+      "date": "2026-09-11",
+      "source": "Exhibit A-1 reference",
+      "note": "Complaint records consideration of ₹1,199; original invoice not included in this public fixture."
+    },
+    {
+      "name": "Babel Audio Application Review Notice",
+      "category": "Consequential loss evidence",
+      "date": "2026-09-10",
+      "source": "Exhibit A-2 reference",
+      "note": "Complaint states a five-day application window; verify the original notice."
+    },
+    {
+      "name": "Delivery Tracking and OTP Records",
+      "category": "Logistics record",
+      "date": "2026-09-14",
+      "source": "Exhibit A-3 reference",
+      "note": "Complaint refers to replacement OTP 523671; original tracking data not included."
+    },
+    {
+      "name": "Product Page and Manufacturer Support Details",
+      "category": "Product / seller record",
+      "date": null,
+      "source": "Exhibit A-4 reference",
+      "note": "Complaint alleges support details directed the consumer to the seller/platform."
+    },
+    {
+      "name": "Return Centre Contradiction Log",
+      "category": "Customer support record",
+      "date": null,
+      "source": "Exhibit A-5 reference",
+      "note": "Complaint alleges an initial refund refusal followed by a system-triggered return."
+    },
+    {
+      "name": "Grievance Emails and Bounce-backs",
+      "category": "Grievance record",
+      "date": null,
+      "source": "Exhibit A-6 reference",
+      "note": "Original email headers and bounce notices required for verification."
+    },
+    {
+      "name": "Security Anomaly and Inbox Flooding Logs",
+      "category": "Account security record",
+      "date": "2026-09-14",
+      "source": "Exhibit A-7 reference",
+      "note": "Complaint alleges 42 emails within 15 minutes and a password-change alert; independent verification required."
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-09-10",
+      "title": "Babel Audio application review notice received",
+      "source": "Exhibit A-2 reference",
+      "status": "Asserted in complaint",
+      "detail": "The complaint states that a five-day window was imposed to complete technical onboarding."
+    },
+    {
+      "date": "2026-09-11",
+      "title": "Gaming headset ordered for ₹1,199",
+      "source": "Exhibit A-1 reference",
+      "status": "Asserted in complaint",
+      "detail": "Order reference is masked in this test fixture."
+    },
+    {
+      "date": "2026-09-12",
+      "title": "Headset delivered; microphone allegedly non-functional",
+      "source": "Complaint and Exhibit A-1 reference",
+      "status": "Asserted in complaint",
+      "detail": "The complaint describes the product as unsealed and defective on arrival."
+    },
+    {
+      "date": "2026-09-12",
+      "title": "Refund request allegedly refused and replacement arranged",
+      "source": "Exhibit A-5 reference; OTP record reference",
+      "status": "Asserted in complaint",
+      "detail": "Complaint refers to replacement OTP 523671."
+    },
+    {
+      "date": "2026-09-14",
+      "title": "Disputed replacement delivery attempt",
+      "source": "Exhibit A-3 reference",
+      "status": "Asserted in complaint",
+      "detail": "Complainant alleges the delivery agent left before handover and a promised redelivery did not occur."
+    },
+    {
+      "date": "2026-09-14",
+      "title": "Inbox flooding and password-change alert alleged",
+      "source": "Exhibit A-7 reference",
+      "status": "Asserted in complaint",
+      "detail": "Complaint refers to 42 tracking emails within 15 minutes and an account security alert."
+    },
+    {
+      "date": "2026-10-29",
+      "title": "Self-declaration verified",
+      "source": "Self-declaration document",
+      "status": "Document date identified",
+      "detail": "The uploaded self-declaration bears this verification date."
+    }
+  ],
+  "review_issues": [
+    {
+      "id": "A-01",
+      "issue": "Defect at delivery",
+      "question": "Is the microphone fault supported by contemporaneous photos, video, testing or support records?"
+    },
+    {
+      "id": "A-02",
+      "issue": "Refund refusal and replacement handling",
+      "question": "Do the original support transcripts and return-centre logs establish the sequence and exact statements?"
+    },
+    {
+      "id": "A-03",
+      "issue": "Replacement delivery attempt",
+      "question": "Do carrier scans, call records or delivery-agent records corroborate the alleged failed handover?"
+    },
+    {
+      "id": "A-04",
+      "issue": "Babel Audio opportunity loss",
+      "question": "Does the original notice establish the deadline, and is there evidence that the headset issue caused the missed opportunity?"
+    },
+    {
+      "id": "A-05",
+      "issue": "Inbox flooding and account security alert",
+      "question": "Do original email headers and account security logs establish the number, timing and source of the messages and alert?"
+    },
+    {
+      "id": "A-06",
+      "issue": "Grievance escalation",
+      "question": "Are the original escalation emails, delivery failures and replies available with full headers?"
+    }
+  ],
+  "claim_note": "All disputed events are labelled as allegations or assertions unless the fixture identifies a document date. This fixture must not be treated as proof of the underlying allegations."
+}
