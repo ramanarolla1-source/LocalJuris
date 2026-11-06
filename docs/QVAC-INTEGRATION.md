@@ -1,3 +1,8 @@
+> **SUPERSEDED — NOT PART OF THE CURRENT PRODUCT PLAN**  
+> This document is retained only as historical research. QVAC is explicitly excluded from the approved Individual Mode MVP. Do not implement, evaluate or plan QVAC integration under the current phase. The governing scope is in [PRODUCT-TECHNICAL-SPEC.md](PRODUCT-TECHNICAL-SPEC.md) and [MVP-AND-TEST-PLAN.md](MVP-AND-TEST-PLAN.md).
+
+---
+
 # LocalJuris — QVAC Integration Plan
 
 **Status:** Evaluation plan; no QVAC integration implemented  
