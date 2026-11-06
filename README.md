@@ -2,41 +2,63 @@
 
 **Private Legal Document Intelligence — Processed Locally.**
 
-LocalJuris is a privacy-first legal document intelligence project designed to process confidential legal materials on the user's device.
+LocalJuris is a browser-based legal document organisation and intelligence application for individual advocates. It helps an advocate understand a case file, review extracted information, identify possible discrepancies and missing material, and ask questions grounded in the matter record.
 
-## Project principles
+## Product principles
 
-- **Local-first processing:** document contents should remain on the user's device during local workflows.
-- **Privacy by design:** no document content, extracted text, embeddings, prompts, or derived evidence should be transmitted to external services without explicit user authorization.
-- **Evidence traceability:** analytical findings must link back to source documents and precise locations.
-- **Human oversight:** outputs support legal professionals and do not replace legal judgment.
-- **Measured claims:** offline operation, data isolation, and network behaviour must be verified through testing before being represented as guarantees.
+- **Individual advocate first:** the current release is for one advocate working on one device.
+- **Local processing:** case documents and derived matter information remain on the user's device during processing.
+- **Human-in-the-Loop verification:** extracted points are reviewed by the advocate before being treated as confirmed case information.
+- **Neutral verification:** highlight possible discrepancies and matters requiring review; do not accuse or assign blame.
+- **Evidence traceability:** material points and findings link to source documents and page/passages where available.
+- **Measured claims:** browser storage, language support, document-size limits and privacy properties must be demonstrated by tests.
 
-## Initial development direction
+## Fixed Individual Mode workflow
 
-The first milestone is a reliable single-device document workflow:
+1. Build case overview.
+2. Identify parties and claims.
+3. Organise documents.
+4. Construct chronology.
+5. Identify disputed facts and possible contradictions.
+6. Show evidence supporting each issue.
+7. Identify missing documents.
+8. Ask Case Intelligence.
 
-1. Import and inventory legal documents.
-2. Assess document completeness and page quality.
-3. Extract text with page-level provenance.
-4. Support OCR for scanned documents.
-5. Organise evidence and chronology.
-6. Provide grounded retrieval and document analysis.
-7. Support translation while preserving original source text.
-8. Produce traceable reports for professional review.
+## Current scope
 
-## QVAC integration
+- Browser application targeting Chrome and Edge.
+- Local matter processing and storage.
+- PDF, DOCX and TXT, subject to validation.
+- Native/selectable text extraction.
+- Document quality validation and user-led replacement.
+- Local translation only for tested language pairs.
+- Advocate review, correction and confirmation of extracted points.
+- Chronology, evidence mapping, neutral discrepancy highlighting and source-grounded Case Intelligence.
+- Local backup, restore and explicit export.
 
-QVAC is being evaluated as a local AI runtime for capabilities such as OCR, language processing, embeddings, retrieval, and translation. Integration will be based on verified SDK APIs and compatibility tests. QVAC capability claims will not be treated as proof that LocalJuris itself is secure or offline.
+## Explicit exclusions from this phase
+
+- Corporate Mode and collaboration.
+- QVAC.
+- OCR engine integration.
+- Cloud document processing/storage.
+- External AI and translation APIs.
+- Mandatory desktop application/runtime or local AI model installation.
+
+Image-only scans must be replaced with a searchable PDF or editable Word document prepared by an appropriate offline process. OCR is not part of the MVP.
 
 ## Development status
 
-This repository is at its foundation stage. Architecture, privacy controls, SDK compatibility, threat model, and acceptance tests must be specified before implementation claims are made.
+The repository contains an early UI prototype. Its presence does not mean the document-processing, persistence, translation, verification or Case Intelligence engines are implemented. Work proceeds through feasibility tests and acceptance gates documented in `docs/MVP-AND-TEST-PLAN.md`.
 
-## Scope boundary
+## Key documents
 
-The initial release prioritises a single-device workflow. Peer-to-peer or multi-device processing is deferred until the local workflow, data boundaries, and security properties are demonstrated.
+- `docs/PRODUCT-TECHNICAL-SPEC.md` — product definition, architecture and workflow.
+- `docs/MVP-AND-TEST-PLAN.md` — feasibility sequence and acceptance tests.
+- `docs/PRIVACY-AND-SECURITY.md` — local data boundary, risks and verification requirements.
+
+Legacy planning documents referring to desktop-first development, OCR in the first release or QVAC are not governing specifications for the current Individual Mode MVP.
 
 ## Disclaimer
 
-LocalJuris is a software project, not a law firm or legal advice service. All generated analysis must be reviewed by a qualified legal professional.
+LocalJuris assists legal professionals with document organisation and case preparation. It does not replace the advocate's factual assessment, legal judgment or responsibility for professional work.
