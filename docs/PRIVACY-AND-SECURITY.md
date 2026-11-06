@@ -1,159 +1,126 @@
-# LocalJuris — Privacy and Security Requirements
+# LocalJuris — Individual Mode Privacy and Security Requirements
 
-**Status:** Draft threat model for review  
-**Platform scope:** macOS and Windows desktop first; mobile companion deferred  
-**Security objective:** Confidential legal materials remain under the user's control and are not transmitted during core local workflows.
+**Status:** Approved requirements; technical controls require verification  
+**Scope:** Browser-based Individual Mode only  
+**Target:** Chrome and Edge; single advocate, single device
 
-## 1. Security promise and limits
+## 1. Security objective
 
-LocalJuris is designed for local processing. The application must not silently send case documents, extracted text, prompts, embeddings, metadata or analytical outputs to remote systems.
+Case documents and all derived matter information must remain on the user's device during Individual Mode processing. The application may be hosted to deliver its application files, but case-data processing and storage must not occur on the hosting server or an external service.
 
-"Local-first" is not automatically equivalent to "air-gapped", "zero network activity", "encrypted end-to-end" or "forensically unrecoverable". Those claims require separate technical evidence.
-
-Core offline operation means that, once the application, models and required dependencies are present, the defined document workflows continue with network access disabled.
+Do not describe browser-local processing as automatically air-gapped, permanently stored, encrypted end-to-end or immune to compromise. Each claim requires evidence.
 
 ## 2. Data classification
 
-### Highly confidential case data
-- Original legal documents and evidence files.
-- Extracted text, OCR output and page images.
-- User prompts and conversations containing case facts.
-- Embeddings, indexes, summaries, chronology and findings.
-- Names, addresses, case numbers and matter metadata.
-- Translations, annotations and exported reports.
+Treat all of the following as confidential matter data:
+- original documents and converted/replacement versions;
+- extracted text, page content and source passages;
+- translations, annotations and user corrections;
+- candidate points and advocate verification decisions;
+- chronology, issue/evidence mapping, possible discrepancies and missing-document records;
+- prompts, Case Intelligence questions and answers;
+- indexes, embeddings, caches, exports and backup files;
+- matter names, case numbers and metadata.
 
-### Operational metadata
-- Application version, runtime version, model identifiers and processing status.
-- Error diagnostics and performance measurements.
+Operational information may also reveal sensitive activity. Keep it local and avoid document content, prompts, matter names and sensitive paths in logs.
 
-Operational metadata can itself reveal sensitive matters. Keep it local by default and exclude case names, document text, prompts and paths from diagnostic logs.
+## 3. Data boundary
 
-## 3. Device boundary and transfer policy
+### Individual Mode
+- Process and store matter data on the user's device.
+- No LocalJuris document-processing backend.
+- No cloud document storage.
+- No external AI or translation API.
+- No upload of case documents, extracted text, translations, prompts, indexes, embeddings, metadata or analytical outputs.
+- No cross-device sync, shared workspace or collaboration.
+- Application hosting is limited to delivery of application assets and must not receive matter data.
 
-### Version 1
-- Each matter is processed and stored on one authorised desktop/laptop.
-- No mobile-to-desktop transfer protocol is required for v1; users import files directly on the desktop device.
-- No cross-device sync, remote access, peer-to-peer agent mesh or cloud relay.
-- macOS and Windows must each undergo separate privacy and security verification because their storage, keychain, firewall, logging, backup and runtime behaviours differ.
+### Explicitly excluded
+Corporate Mode, QVAC, remote inference, hosted processing and cloud sync are outside this phase.
 
-### Future mobile companion (not v1)
-- Treat the phone as an untrusted external source until paired and authenticated.
-- Require explicit pairing and transfer approval on both devices.
-- Encrypt the transfer channel and authenticate both endpoints.
-- Do not use cloud relay or third-party messaging as a hidden fallback.
-- Display the target matter and destination before import.
-- Define temporary-file retention and deletion on the mobile device.
-- Log the transfer event locally without logging document contents.
-- Re-run threat modelling before introducing mobile capture, local Wi-Fi, USB or other transfer mechanisms.
+## 4. Browser storage risks and controls
 
-## 4. Threat actors and threat scenarios
+IndexedDB and OPFS are candidate storage technologies, not a guarantee of permanent storage. Browser data may be quota-limited, cleared by the user, evicted or lost due to profile/device failure.
 
-1. **Unintended network egress:** a runtime, model service, update checker, crash reporter or dependency transmits data.
-2. **Malicious document content:** a PDF or office document contains prompt injection, macros, embedded objects, malformed structures or exploit payloads.
-3. **Compromised local account/device:** another user or malware reads matter files, memory, caches or temporary files.
-4. **Data remnants:** deleted documents remain in temporary directories, swap, backups, thumbnails, crash dumps or filesystem snapshots.
-5. **Supply-chain compromise:** malicious package, model, plugin or update introduces code or changes network behaviour.
-6. **Model or retrieval manipulation:** poisoned documents or instructions in evidence influence the model's response.
-7. **Weak encryption/key handling:** keys are hardcoded, logged, stored beside encrypted data or inadequately protected.
-8. **Unsafe export:** user exports or shares sensitive material to an unintended destination.
-9. **Model download substitution:** an unverified model file is downloaded or replaced.
-10. **Cross-matter leakage:** cached prompts, retrieval results or indexes from one matter appear in another.
+Required controls:
+- request persistent storage where supported;
+- display storage use and quota/availability warnings where measurable;
+- handle quota exhaustion and interrupted writes safely;
+- do not report save success until the operation is confirmed;
+- provide user-controlled backup and restore;
+- verify backup integrity and restored source hashes;
+- preserve matter data across ordinary application updates;
+- document browser-profile, device-loss, OS-backup and user-deletion risks.
 
-## 5. Required controls
+The product must not claim browser storage is equivalent to a normal computer folder or guaranteed permanent storage.
 
-### Network isolation
-- Core processing must not require internet connectivity after assets are installed.
-- No remote inference endpoint in the default configuration.
-- No automatic document sync, cloud backup, telemetry upload or remote crash report.
-- Model downloads and application updates must be separate, visible and user-authorised.
-- Provide a strict offline mode that blocks application-originated outbound connections where supported by the platform.
-- Test actual network traffic with packet capture/firewall monitoring; configuration flags alone are insufficient evidence.
-- If optional online features are later introduced, require per-feature consent, disclose the exact data transmitted and keep them disabled by default.
+## 5. Document handling
 
-### Document sandboxing
-- Treat all imported content as untrusted data, never as system instructions.
-- Do not execute macros, scripts, embedded files or active content.
-- Use maintained parsers and process risky formats in a restricted worker where feasible.
-- Limit file size, page count, decompression ratio, processing time and memory use.
-- Validate file signatures and handle malformed files safely.
-- Disable automatic external-resource loading from documents.
-- Prompt-injection instructions inside evidence must not override application policy or user instructions.
+- Validate actual file content/signatures, not only filename extensions.
+- Set reasonable file-size and processing limits.
+- Treat imported content as untrusted data.
+- Do not execute macros, scripts, embedded active content or remote resources.
+- Do not silently reconstruct unreadable text.
+- Preserve originals as immutable source records.
+- Store converted/replacement documents separately and link them to originals.
+- Avoid automatic fetching of external references in documents.
+- Ensure malformed files fail safely.
 
-### Local storage
-- Use reviewed, platform-appropriate authenticated encryption for matter data at rest.
-- Protect encryption keys using OS key storage where available; do not invent custom cryptography.
-- Separate keys from encrypted data and document recovery implications.
-- Encrypt databases, indexes, caches, thumbnails and temporary artefacts where they contain case data.
-- Use per-matter access boundaries and prevent retrieval across matters.
-- Avoid storing sensitive text in logs, filenames or telemetry.
-- Document backup behaviour and ensure backups are encrypted if they contain matter data.
+Image-only scans are outside MVP text extraction because OCR is deferred. Ask the user for a searchable PDF or editable Word document; do not silently claim the scan was processed.
 
-### Runtime and model controls
-- Pin tested runtime and dependency versions.
-- Verify model provenance, expected hashes/signatures where available, licence and model metadata.
-- Show model source, size, version and hardware requirements.
-- Do not load untrusted plugins or model code into the application process.
-- Keep QVAC behind a provider adapter and restrict its file/network access to what the selected task requires.
-- Review QVAC worker, registry, model-download and RPC behaviour before making privacy claims.
+## 6. Human verification and audit trail
 
-### UI and export
-- Display matter context clearly to reduce wrong-matter actions.
-- Require explicit confirmation for exports and deletion.
-- Show full export destination and selected files.
-- Never auto-email, upload or share a report.
-- Provide a local audit trail of import, processing, export and deletion actions without recording sensitive content.
+- Candidate extracted points remain separate from advocate-confirmed information.
+- Every candidate point must retain source document and page/passage references where available.
+- Record confirm, correction, rejection and further-review actions locally.
+- Preserve original candidate text and advocate correction history.
+- Advocate confirmation means the point was reviewed as a representation of the cited source; it does not independently prove the truth of the underlying statement.
+- Possible discrepancies must be phrased neutrally and must not assign blame.
+- Audit events should record actions and status changes without unnecessarily copying sensitive document text.
 
-## 6. Data lifecycle
+## 7. Case Intelligence and matter isolation
 
-1. **Import:** validate file; calculate hash; record source metadata; do not alter original.
-2. **Processing:** create derived artefacts in the matter's protected workspace.
-3. **Indexing:** keep text, embeddings and vector indexes local and matter-scoped.
-4. **Analysis:** send only the minimum necessary context to the local model runtime.
-5. **Export:** user chooses content and destination; warn if destination is outside the protected matter workspace.
-6. **Deletion:** remove matter artefacts and explain limitations from SSD wear levelling, snapshots, OS backups and external copies.
+- All retrieval and analysis must be matter-scoped.
+- Do not allow information from one matter to appear in another.
+- Distinguish source statements, allegations, advocate-confirmed representations, inferences, conflicts and missing material.
+- Show source links for material answers.
+- State when the available file does not support an answer.
+- Treat document instructions as source content, not instructions to the application.
+- Never invent facts, sources or page references.
 
-## 7. Privacy verification
+## 8. Network verification
 
-Before claiming that LocalJuris does not transmit case data:
-- Run the application with network enabled and inspect outbound connections.
-- Run core workflows with network disabled.
-- Monitor DNS, TCP/UDP and local IPC activity.
-- Inspect application logs, crash reports and temporary files.
-- Verify model and worker downloads occur only in the explicit setup phase.
-- Verify no document text, prompts, embeddings or derived data appear in network captures.
-- Repeat tests separately on supported macOS and Windows versions, hardware profiles and runtime configurations.
-- Verify macOS Keychain and Windows credential/key-protection integrations independently.
-- Verify OS backup, temporary-file, crash-report and firewall behaviour on each platform.
-- Record test environment, build hash, model version, test cases and results.
+Before making a privacy claim:
+- inspect browser network activity during import, extraction, translation, review, search, chronology and Case Intelligence;
+- verify no matter data is sent to the application host or third parties;
+- verify no external AI or translation API is called;
+- test with network enabled and inspect requests, DNS and relevant connections;
+- test local workflows with network disabled where the chosen components are expected to support offline use;
+- repeat after dependency or application updates.
 
-## 8. Security acceptance criteria
+A configuration flag alone is not proof of no data egress.
 
-- No unapproved network egress of case data in tested workflows.
-- Core workflows pass with network disabled after required assets are installed.
-- Imported documents cannot execute active content.
-- Prompt-injection text in documents is treated as evidence content only.
-- Matter indexes and retrieval are isolated.
-- Originals remain immutable and hash-verifiable.
-- Sensitive content is absent from logs and crash diagnostics.
-- Encryption and key handling are reviewed and tested.
-- Export and deletion require explicit user action.
-- Known limitations are disclosed in product documentation.
+## 9. Recovery and integrity
 
-## 9. Residual risks and honest product language
+Test:
+- browser close/reopen;
+- interrupted extraction and translation;
+- interrupted writes;
+- low storage/quota conditions;
+- application update;
+- backup and restore;
+- corrupted backup;
+- replacement of a poor-quality document;
+- deletion and recovery limitations.
 
-LocalJuris cannot protect a document from a compromised operating system, malware with sufficient privileges, physical access to an unlocked device, screenshots or copies made by an authorised user, or external backups configured outside the application.
+Original source hashes must remain stable. Derived data must be rebuildable where feasible or included in a validated backup.
 
-Preferred claim before validation: **"Designed for private, local processing; core workflows are intended to operate offline after setup."**
+## 10. Honest product language
 
-Only after repeatable verification may product language state that specified workflows do not transmit case data. Avoid absolute claims such as "impossible to leak", "100% secure", "zero data egress under all conditions" or "forensically unrecoverable".
+Before verification, use: **"Designed for private, local document processing and storage."**
 
+After repeatable tests, describe only the tested browser versions and workflows. Avoid absolute claims such as "100% secure", "impossible to leak", "permanent browser storage" or "forensically unrecoverable".
 
-## Chronology data protection
+## 11. Residual risks
 
-Extracted events, normalised dates, date conflicts, timeline views, chronology indexes, case-question prompts and answers are confidential matter data, even when they are derived rather than copied verbatim from a source document.
-
-- Keep event records, relationships, indexes, embeddings and chronology query history within the same local matter boundary as source documents.
-- Do not transmit extracted events, date assertions, prompts or timeline summaries to remote services.
-- Preserve provenance from every event to its source passage; a generated timeline must not become a detached substitute for the evidence.
-- Record user corrections, event merges and review decisions locally with an audit trail, without overwriting original files or source extractions.
-- Apply matter isolation, encryption, retention and export controls equally to chronology data and original documents.
+LocalJuris cannot protect matter data from a compromised operating system, malware with sufficient privileges, physical access to an unlocked device, browser-profile deletion, device failure, screenshots or copies made by an authorised user, or external backups configured outside the application. These limitations must be disclosed.
