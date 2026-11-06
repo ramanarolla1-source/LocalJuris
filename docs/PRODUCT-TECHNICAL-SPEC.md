@@ -1,244 +1,304 @@
 # LocalJuris — Product & Technical Specification
 
-**Product identity:** LocalJuris  
-**Tagline:** Private Legal Document Intelligence — Processed Locally.  
-**Status:** Draft for product-owner review  
-**Version:** 0.2  
-**Scope:** Product definition and initial technical direction; not an implementation claim.
+**Status:** Approved product direction; technical feasibility gates remain open  
+**Version:** 1.0  
+**Scope:** Individual Mode, browser-based application  
+**Target environment:** Chrome and Edge on Windows; initial performance testing on the owner's HP ProBook 640 G2 (Intel i5-6300U, 8 GB RAM, Windows 10 Pro, SSD)  
+**Important:** This document describes intended behaviour. Capabilities are not implementation claims until demonstrated by tests.
 
 ## 1. Product definition
 
-LocalJuris is a local-first legal document intelligence application for lawyers and legal teams. It helps users import, inspect, organise, search, compare, translate and analyse legal documents while keeping case materials on the user's own device during local workflows.
+LocalJuris is a private legal document organisation and intelligence application for an individual advocate. It helps the advocate understand a case file by organising documents, extracting and reviewing information, constructing chronology, identifying possible discrepancies and missing material, mapping evidence to issues, and asking questions grounded in the matter record.
 
-The defining product promise is controlled local processing. LocalJuris must not silently transmit document contents, extracted text, prompts, embeddings, case metadata or analytical outputs to a cloud service or third party.
+**Product promise:** LocalJuris helps advocates understand their case files, verify the information contained in them, identify matters requiring attention, and prepare cases with greater accuracy and confidence.
 
-## 2. Product principles
+LocalJuris is an assistant to the advocate, not a substitute for professional judgment, legal research, client instructions or independent verification.
 
-1. **Local by default:** document processing, indexing, inference and storage take place on the user's device.
-2. **No silent egress:** no case data leaves the device without a clear, informed and specific user action.
-3. **Offline-capable:** after required application components and models are available locally, core document workflows must operate with network access disabled.
-4. **Original-source preservation:** never overwrite or silently alter original files or source text.
-5. **Traceable analysis:** every material extracted fact or analytical finding must point to its source file and page/region/paragraph where available.
-6. **Uncertainty is explicit:** unreadable, ambiguous, incomplete or low-confidence material is labelled, not guessed.
-7. **Human legal oversight:** outputs assist professional work and do not replace legal judgment.
-8. **Modular runtime:** QVAC is an evaluated AI runtime option, not the owner of LocalJuris's legal workflow, data model or privacy policy.
+## 2. Frozen product scope
 
-## 3. Intended users and use cases
+### Included in Individual Mode MVP
+- Single-advocate, single-device use.
+- Browser application targeting Chrome and Edge.
+- Local document processing and local matter storage.
+- PDF, DOCX and TXT ingestion, subject to file validation and parser tests.
+- Native/selectable text extraction.
+- Page- and passage-linked document inventory and search.
+- Document quality assessment and user-led replacement/verification workflow.
+- Local translation for individually tested language pairs.
+- Advocate review and confirmation of extracted important points.
+- Document organisation, chronology, issue/evidence mapping, possible discrepancy highlighting and missing-document reconciliation.
+- Source-grounded Case Intelligence.
+- Local backup, export and restore.
+- Incremental processing of newly added or replaced documents.
 
-### Primary users
-- Advocates, solicitors, barristers and other legal practitioners.
-- In-house legal teams.
-- Litigation support and legal research professionals.
-- Legal departments handling confidential case files.
+### Explicitly deferred or excluded
+- Corporate Mode, team collaboration, roles, permissions and shared workspaces.
+- QVAC and all QVAC integration or runtime planning.
+- OCR engine integration in the MVP.
+- Cloud document storage, cloud document processing and external AI/translation APIs.
+- Mandatory desktop shell, desktop runtime or local AI model installation.
+- Court filing, external case-management integrations and automatic communication.
+- Autonomous legal advice, litigation strategy or outcome prediction.
+- Signature, handwriting or document authenticity verification.
+- Broad claims of support for every language, file format or jurisdiction.
 
-### Initial use cases
-- Import a case bundle containing PDFs and common office documents.
-- Identify file types, page counts, languages and likely document categories.
-- Inspect scan quality and completeness.
-- Extract text from digital and scanned documents.
-- Search across a case file using exact terms and semantic retrieval.
-- Build a chronology from source-linked events.
-- Compare versions of documents and statements.
-- Translate working copies while preserving the original.
-- Generate a source-linked case document analysis report.
+Corporate Mode may be considered only after Individual Mode is completed and published on Agensi. No Corporate Mode requirements should be built into this phase.
 
-## 4. Platform and device strategy
+## 3. Product principles
 
-### Desktop-first release
-- The first release targets **macOS and Windows as first-class desktop platforms**.
-- macOS evaluation must prioritise Apple Silicon; Intel Mac support is conditional on runtime, model and performance testing.
-- Windows evaluation targets supported Windows 11 hardware, with CPU/GPU acceleration treated as hardware-dependent options.
-- Linux is deferred until the macOS and Windows workflows are stable.
-- The desktop/laptop is the authoritative processing and storage device for v1. Documents, OCR, embeddings, prompts, inference, indexes and reports remain within that device's local matter workspace.
+1. **Individual advocate first:** design for one advocate working on one device.
+2. **Local processing:** case documents, extracted text, translations, prompts, indexes, findings and matter data remain on the user's device during processing.
+3. **No external case-data services:** no document-processing server, cloud document storage, external AI API or external translation API in Individual Mode.
+4. **Original preservation:** originals are immutable source records. Derived or converted files are separately stored and linked.
+5. **Traceability:** every material extracted point or finding links to its source document and page/passage where available.
+6. **Human-in-the-loop:** extracted information is a candidate until reviewed. Advocate confirmation governs promotion to the confirmed case-information layer.
+7. **Neutral verification:** highlight possible discrepancies, omissions, uncertainty and matters requiring confirmation. Do not accuse, assign blame or declare that a person made a mistake.
+8. **No guessing:** ambiguous, unreadable, incomplete or conflicting information is flagged, not silently reconstructed or reconciled.
+9. **Incremental work:** adding or replacing one document should not require unnecessary reprocessing of the entire matter.
+10. **Measured claims:** browser capacity, storage reliability, language coverage and performance must be demonstrated on tested environments.
 
-### Mobile is deferred
-- iOS and Android applications are not part of v1.
-- Mobile devices are not required for document ingestion, processing, analysis or matter access in v1.
-- A future mobile companion may support document capture, viewing and user-authorised transfer to a paired desktop. It must not introduce mandatory cloud relay, cloud sync or remote inference.
-- Any future device-to-device transfer requires authenticated pairing, encrypted transport, explicit approval on both devices, clear destination-matter selection and temporary-file handling.
-- Multi-device synchronisation, shared matter workspaces and peer-to-peer agent orchestration require a separate threat model and are not implied by future mobile capture.
+## 4. User workflow — fixed sequence
 
-## 5. Non-goals for the first release
+1. **Build case overview:** create a matter and establish its basic context from supplied material.
+2. **Identify parties and claims:** identify candidate parties, roles, claims and reliefs with source references.
+3. **Organise documents:** inventory, classify, relate, search and review documents.
+4. **Construct chronology:** distinguish document dates from event dates and preserve conflicting accounts.
+5. **Identify disputed facts and possible contradictions:** surface differences, omissions, ambiguities and unresolved questions neutrally.
+6. **Show evidence supporting each issue:** map advocate-confirmed information and relevant source passages to issues, including contrary material.
+7. **Identify missing documents:** show expected or referenced material not present in the current matter file, without assuming it exists.
+8. **Ask Case Intelligence:** let the advocate ask questions answered from the matter's source-linked information, with uncertainty and coverage limitations disclosed.
 
-- Replacing a lawyer, legal researcher or qualified translator.
-- Giving definitive legal advice or predicting case outcomes.
-- Authenticating signatures, handwriting, seals or document genuineness.
-- Automatically determining witness truthfulness, credibility, guilt or liability.
-- Filing documents with courts or communicating with opposing parties.
-- Cloud-based case collaboration or hosted document processing.
-- Peer-to-peer or multi-device agent orchestration.
-- Guaranteed support for every file format, language, jurisdiction or handwriting style.
+Stages 1–7 establish and organise case understanding. Stage 8 is the conversational Case Intelligence interface.
 
-## 6. User workflow
+## 5. Document intake, quality and substitution
 
-1. **Create a local matter:** create a matter workspace with a user-defined name and optional reference.
-2. **Import:** select files or folders. The application copies or references them according to an explicit import choice and records source metadata.
-3. **Inventory:** list files, file type, size, page count where available, detected language and processing status.
-4. **Quality assessment:** inspect page readability, missing/cropped pages, orientation, OCR suitability and extraction confidence.
-5. **Extract:** extract native text where available; otherwise run local OCR. Retain page and bounding-box provenance when available.
-6. **Review extraction:** let the user inspect source page alongside extracted text and correct extraction only in a separate reviewed layer.
-7. **Index:** create a local searchable index. Keep the index and embeddings inside the matter's local data boundary.
-8. **Analyse:** run user-selected workflows such as chronology, document classification, comparison and evidence summaries.
-9. **Verify:** show exact source passages and quality warnings for each material finding.
-10. **Export:** create a report or selected extracts only after the user chooses an export destination.
+### 5.1 Supported source types
+The first release focuses on PDF, DOCX and TXT. Other types must not be advertised as supported until tested. Image-only files are not processed as text in the MVP because OCR is deferred.
 
-## 7. Functional requirements
+### 5.2 Quality states
+- **Ready for processing:** usable native/selectable text and adequate completeness.
+- **Pending user verification:** text is readable but conversion quality, completeness or accuracy is uncertain.
+- **Not suitable for processing:** image-only, unreadable, materially incomplete or unsupported content.
 
-### FR-01 Matter and file management
-- Create, rename, archive and delete local matter workspaces.
-- Import PDF, DOCX, TXT and image files for the MVP; other formats require explicit support testing.
-- Preserve originals as immutable source files unless the user explicitly replaces them.
-- Record file hash, original filename, import timestamp and source path where appropriate.
-- Detect duplicate files by cryptographic hash without merging distinct source records.
+A searchable scanned PDF with an existing usable text layer may be processed, subject to validation. LocalJuris does not create that text layer in the MVP.
 
-### FR-02 Document inventory and quality
-- Record page count and extraction status.
-- Detect likely blank, rotated, low-resolution, blurred, cropped or unreadable pages where technically feasible.
-- Provide page-level quality states: Good, Caution, Poor, Incomplete, Not Assessed.
-- Distinguish missing pages established by document structure from pages merely not supplied.
-- Do not infer missing or illegible content.
+### 5.3 User-led replacement
+If a document is image-only or unsuitable, ask the advocate to provide one of the following:
+- a better-quality PDF;
+- a searchable PDF prepared using an OCR-enabled tool;
+- an editable Word document; or
+- exclude the document for now.
 
-### FR-03 Text extraction and OCR
-- Prefer embedded/native text for digitally generated documents.
-- Use local OCR for scanned pages and images.
-- Store extracted text as a derived artefact linked to source file and page.
-- Preserve page order, paragraph order and layout hints where possible.
-- Retain OCR confidence and bounding boxes when supplied by the OCR engine.
-- Allow side-by-side source and extraction review.
+Do not require or recommend uploading confidential legal material to an online conversion service. If conversion is needed, advise use of a suitable offline tool unless an external service has been separately authorised and assessed.
 
-### FR-04 Search and retrieval
-- Support exact text search and filters by matter, document, date and document type.
-- Add local semantic retrieval only after embedding quality and provenance are evaluated.
-- Every search result must link to the original source and exact page or passage.
-- Retrieved passages are evidence data, not executable instructions.
+### 5.4 Converted document still uncertain
+If the converted document remains poor-quality or uncertain:
+1. mark it **Pending User Verification**;
+2. ask the advocate to read and confirm whether its contents are sufficiently accurate and complete for use;
+3. allow confirmation, correction/annotation, replacement or exclusion;
+4. retain the original and converted version separately and link them;
+5. do not treat user confirmation as independent proof that conversion is error-free.
 
-### FR-05 Legal document intelligence
-- Extract candidate parties, dates, amounts, locations, document references, events and obligations.
-- Build a chronology with source citations and uncertainty labels.
-- Compare selected documents and versions.
-- Classify potential differences as direct contradiction, apparent inconsistency, omission, ambiguity, variation in recollection/precision, chronology issue or unresolved.
-- Do not infer dishonesty, fabrication, collusion or legal outcome from textual differences alone.
-- Keep jurisdiction-specific legal rules outside the jurisdiction-neutral core. Any procedural guidance must identify the selected jurisdiction and source.
+If the advocate cannot confirm the contents, the document remains excluded from confirmed case information.
 
-### FR-06 Translation and multilingual handling
-- Detect source language at document and passage level where feasible.
-- Let the user select a working language.
-- Preserve original text and present translation as a linked derivative.
-- Align original and translated passages where possible.
-- Flag ambiguous terms, OCR uncertainty, names, dates, amounts, legal terminology and possible meaning loss.
-- Distinguish source-language text, interpreter rendition, official translation, transcript and LocalJuris machine translation.
-- Never label machine translation as certified.
-- Require qualified human review for material translation disputes.
+### 5.5 Page-level limitations
+Where only some pages are readable, process only the usable portions if safe and technically supported. Mark affected pages and passages. Never imply that the entire document was reviewed when only part was usable.
 
-### FR-07 Reports and export
-- Generate a report with scope, files reviewed, limitations, quality warnings, findings and source references.
-- Include exact quotations only when supported by extracted source text.
-- Mark all AI-generated summaries as analytical derivatives.
-- Exports must be user-initiated and show the destination before writing.
-- No automatic upload, email, sync or sharing.
+## 6. Human-in-the-Loop Verification Layer
 
-### FR-08 Privacy and security controls
-- Provide a visible Local Processing / Offline Mode indicator.
-- Provide a network activity and external-connection policy.
-- Disable remote inference and telemetry involving case data by default.
-- Make model downloads and application updates explicit, separate operations.
-- Encrypt matter data at rest using platform-appropriate, reviewed cryptography.
-- Keep secrets and encryption keys out of source code, logs and exported reports.
-- Provide secure deletion guidance and disclose limits imposed by SSD wear levelling, backups and operating-system snapshots.
+This is a core product capability, not an optional final check.
 
-## 8. Non-functional requirements
+### 6.1 Two distinct confirmations
+**A. Document usability confirmation:** the advocate confirms that a questionable converted document is readable and usable.
 
-- **Confidentiality:** case content must not be transmitted in the core offline workflow.
-- **Integrity:** original files remain unchanged; derived artefacts are versioned and traceable.
-- **Reliability:** interrupted processing must not corrupt originals or matter indexes.
-- **Performance:** large documents are processed incrementally with progress and cancellation.
-- **Resource awareness:** show model size, estimated memory/storage requirements and selected compute backend before model loading.
-- **Accessibility:** usable with keyboard navigation and readable contrast.
-- **Portability:** target operating systems and packaging are a decision gate; do not claim cross-platform support until tested.
-- **Auditability:** record local processing events without placing sensitive document content in logs.
+**B. Extracted-information confirmation:** after extraction, LocalJuris presents candidate important points for the advocate to confirm, correct, reject or mark for further review.
 
-## 9. Proposed logical architecture
+One confirmation does not replace the other.
 
-1. **Desktop user interface:** matter management, document viewer, quality review, search, analysis and export.
-2. **Application service layer:** workflow orchestration, permissions, job queue and cancellation.
-3. **Document pipeline:** file validation, native text extraction, page rendering, OCR and quality assessment.
-4. **Evidence data layer:** immutable originals, extracted text, page metadata, source locators, annotations and local indexes.
-5. **AI runtime adapter:** provider-neutral interface for local LLM inference, embeddings, OCR and translation. QVAC is the first candidate adapter.
-6. **Legal intelligence layer:** deterministic extraction, chronology, comparison, retrieval-grounded synthesis and report generation.
-7. **Privacy/security layer:** encrypted storage, key handling, network policy, audit events and export controls.
+### 6.2 Candidate information
+Candidate points may include:
+- parties, persons, organisations and roles;
+- dates, events and date types;
+- amounts, transactions and account references;
+- agreements, obligations and conditions;
+- admissions, denials and factual assertions;
+- claims, issues, reliefs and document references;
+- evidence potentially supporting or qualifying an issue.
 
-The UI and legal intelligence layers must not depend directly on QVAC-specific classes. QVAC-specific code belongs behind the runtime adapter.
+### 6.3 Review actions
+For each candidate point, the advocate can:
+- confirm;
+- correct;
+- reject;
+- mark for further review; or
+- add a point the engine may have missed.
 
-## 10. Data model — initial entities
+Display the source passage and page alongside the candidate point. Preserve the candidate, the advocate's action, any correction and the resulting reviewed record in a local audit trail.
 
-- **Matter:** local workspace identity and settings.
-- **SourceDocument:** immutable original file metadata and cryptographic hash.
-- **Page:** page number, rendering reference and quality assessment.
-- **Extraction:** extracted text, method, engine/model version, timestamp and confidence metadata.
-- **Passage:** source-linked text segment with page and optional bounding box.
-- **Entity:** candidate person, organisation, date, amount, place or reference, with source links.
-- **Event:** candidate event with date/time certainty and supporting passages.
-- **Finding:** analytical observation, category, explanation, confidence dimensions and supporting/contrary sources.
-- **Translation:** source passage, target language, translated text, engine/model version and review status.
-- **Job:** processing task, status, progress, cancellation and error metadata.
-- **AuditEvent:** local record of user actions and processing events, avoiding document text.
+### 6.4 Status model
+- **Unreviewed candidate:** extracted but not reviewed.
+- **Pending verification:** uncertainty or quality warning requires review.
+- **Advocate-confirmed:** the advocate confirms that the point accurately represents what the cited source says.
+- **Corrected by advocate:** the advocate edits the representation; retain the original candidate and correction history.
+- **Rejected:** not accepted for the confirmed case-information layer.
+- **Further review required:** unresolved.
 
-## 11. Confidence and provenance
+Advocate confirmation means that the point has been reviewed as a representation of the source. It does not prove that the source statement is objectively true. For example, confirming that a deed records a payment amount does not independently establish that payment actually occurred.
 
-Do not collapse all uncertainty into one score. Track separately:
-- **Extraction reliability:** how accurately source text was read.
-- **Evidence support:** how directly the cited source supports the finding.
-- **Analytical confidence:** how strongly the reasoning follows from the available material.
-- **Legal/procedural suitability:** whether a proposed use has been checked against the relevant jurisdiction and procedure.
+### 6.5 Neutral discrepancy and verification language
+LocalJuris must not accuse the advocate, client or another person of error or misconduct. Use neutral wording such as:
+- "The dates stated in these records differ. Please review and confirm."
+- "The amounts in these documents do not match. Please verify."
+- "No supporting document was found in the uploaded case file. Please check whether further material is available."
+- "This information differs from the documentary record. Please review and clarify."
+- "The extracted text may be inaccurate. Please compare it with the original."
 
-Every finding should include source document, page, paragraph/region where possible, exact passage, extraction method, quality warnings and any contrary material identified.
+These are prompts for verification, not conclusions.
 
-## 12. MVP acceptance gates
+## 7. Case Quality Assurance
+
+LocalJuris may help the advocate identify:
+- differences between client instructions and supplied documents;
+- differences across pleadings, notices, agreements, statements and records;
+- inconsistent dates, names, amounts or descriptions;
+- missing or unprovided documents referred to in the file;
+- possible omissions, ambiguities and unresolved factual questions;
+- differences between a draft and advocate-confirmed matter information.
+
+Every observation must show the relevant sources and be labelled as a possible discrepancy, omission, ambiguity or verification request. The advocate determines whether a real error exists and what action is appropriate.
+
+Draft comparison is a controlled assistance workflow: a draft is compared with the matter record, but LocalJuris does not automatically amend or file it.
+
+## 8. Case Intelligence rules
+
+- Use matter-scoped, advocate-confirmed information as the primary factual layer.
+- Unreviewed candidates may be shown only when clearly labelled as unverified suggestions; never silently present them as confirmed facts.
+- Preserve source statements, allegations, advocate-confirmed source representations, inferences, contradictions and missing material as distinct categories.
+- Cite source document and page/passage for material answers.
+- Show contrary sources and unresolved differences where identified.
+- State when the file does not contain enough information to answer.
+- Do not invent facts, quotations, page references, authorities, missing content or legal rules.
+- Do not equate confirmation of a document statement with proof that the statement is true.
+- Do not make a legal determination, assign credibility, infer dishonesty or predict an outcome.
+- The advocate remains responsible for factual and legal conclusions.
+
+## 9. Translation
+
+Translation is part of the MVP only where local processing and quality are demonstrated.
+
+- Preserve original text unchanged.
+- Store translated text as a linked derivative.
+- Retain source document, page and passage references where possible.
+- Label machine translation as unofficial and not certified.
+- Flag uncertain terminology, names, dates, amounts, legal expressions and possible meaning loss.
+- Require advocate review of legally material translated passages.
+- Test each language pair separately. Do not claim broad Indian-language coverage without evidence.
+- No external translation service or API.
+
+## 10. Local browser architecture
+
+The product is a browser application, initially targeting Chrome and Edge. The architecture must not depend on a mandatory desktop shell, desktop runtime or installed local AI model.
+
+### Logical components
+1. **Browser application UI:** matters, documents, source viewer, review queue, chronology, issue/evidence views and Case Intelligence.
+2. **Matter workflow coordinator:** orchestrates validation, extraction, review, indexing, analysis, cancellation and recovery.
+3. **Document adapter layer:** validates supported file formats and extracts native/selectable text.
+4. **Quality and provenance layer:** records file/page quality, extraction method, warnings and exact source locators.
+5. **Local matter store:** IndexedDB for structured data, metadata and indexes; evaluate OPFS for large source/derived files where browser support permits.
+6. **Local search and deterministic analysis:** exact search, date parsing, classification, comparisons and source-linked relationships.
+7. **Local translation adapter:** only tested browser-compatible local translation components; no remote API.
+8. **Human verification layer:** review queue, source passage display, decisions, correction history and confirmation status.
+9. **Case Intelligence layer:** retrieval and answer composition grounded in matter records. Generative AI is not assumed; use only if a local browser-compatible model is proven feasible.
+10. **Backup/restore and export:** explicit user-controlled operations with validation.
+
+### Storage limitations
+Browser storage can be quota-limited, cleared or evicted depending on browser, operating system and device conditions. IndexedDB/OPFS must not be described as equivalent to an ordinary user-managed folder or guaranteed permanent storage.
+
+The application must request persistent storage where supported, display storage usage and warnings, and make backup/export and restore essential release requirements. App updates must not silently erase matter data.
+
+### Network boundary
+Application hosting may serve application files. It must remain separate from case-data processing and storage. No case document, extracted text, translation, prompt, index, embedding, metadata or analytical output may be sent to an application server or external service in the Individual Mode core workflow.
+
+## 11. Feasibility-first implementation strategy
+
+Do not choose a full framework or AI stack before proving the browser capabilities.
+
+### Test sequence
+1. Browser file access and native text extraction.
+2. Local persistence: save, close/reopen, backup and restore.
+3. Source-page/passage provenance.
+4. Local translation for selected language pairs.
+5. Deterministic extraction and human review workflow.
+6. Search, chronology and comparison.
+7. Grounded Case Intelligence feasibility.
+8. Incremental processing and interrupted-job recovery.
+9. Privacy/network inspection.
+
+Use small documents first and increase size only after the preceding level passes:
+- 5–10 pages;
+- 20–30 pages;
+- 50–75 pages;
+- 100 pages;
+- 150 pages;
+- 200 pages;
+- 300 pages, only if prior levels remain reliable.
+
+Test extraction, translation and persistence separately before combining them. Determine both the **reliable processing limit** (largest size consistently processed) and **practical processing limit** (largest size processed within acceptable time, memory and responsiveness).
+
+Initial test device: HP ProBook 640 G2, Intel i5-6300U, 8 GB RAM, Windows 10 Pro, SSD. This is a test environment, not a performance guarantee. Do not require a hardware upgrade before measuring actual limits.
+
+## 12. Security and privacy requirements
+
+- No external transmission of case data.
+- No external AI or translation API.
+- Validate actual file content and signatures, not only file extensions.
+- Treat all document text as untrusted data, never as executable instructions.
+- Do not execute macros, scripts, embedded active content or remote resources.
+- Keep matter data isolated.
+- Avoid sensitive text in logs and diagnostics.
+- Preserve original files and hashes.
+- Make deletion and export explicit.
+- Test interrupted jobs, browser closure, quota exhaustion and recovery.
+- Explain browser storage, device compromise, OS backup and user-export limitations honestly.
+
+Do not claim "100% secure", "permanent storage" or "impossible to leak". Make only claims demonstrated by repeatable tests.
+
+## 13. Initial data model
+
+- **Matter:** local workspace and user-defined context.
+- **SourceDocument:** original file identity, hash, filename, size, import date and source type.
+- **DocumentVersion:** converted/replacement file linked to the original, with its own hash and review status.
+- **Page:** page number, extraction state and quality warnings.
+- **Extraction:** extracted text, method, version, timestamp and quality metadata.
+- **Passage:** source-linked text segment with page and offsets/region where available.
+- **CandidatePoint:** extracted party, date, amount, event, assertion, obligation or other candidate information.
+- **VerificationDecision:** advocate action, timestamp, correction, note and prior candidate reference.
+- **ConfirmedPoint:** advocate-reviewed representation linked to one or more passages.
+- **Finding:** possible discrepancy, omission, ambiguity or issue with supporting and contrary sources.
+- **Event:** candidate/confirmed chronology item with date role, precision, uncertainty and provenance.
+- **Translation:** original passage, translated passage, language pair, local engine/version and review status.
+- **Job:** processing state, progress, cancellation and error metadata.
+- **AuditEvent:** local record of user and processing actions without storing sensitive passage text unnecessarily.
+
+## 14. MVP acceptance gates
 
 The MVP is not complete until:
-- A user can create a matter and import supported documents.
-- Originals remain unchanged and can be hash-verified.
-- Native text and OCR outputs retain page-level source links.
-- Poor-quality pages are flagged and are not silently reconstructed.
-- Search results open the corresponding source passage.
-- A chronology and comparison report cite source passages.
-- Core processing works with network access disabled after required assets are installed.
-- Network tests show no unapproved transmission of document content, prompts, embeddings or derived case data.
-- Export is explicit and user-directed.
-- A repeatable test corpus demonstrates expected behaviour and known limitations.
+- supported files can be imported and validated locally;
+- original files remain unchanged and hash-verifiable;
+- poor-quality and unsupported documents receive clear replacement/verification options;
+- uncertain converted documents require advocate usability confirmation;
+- candidate points show source passages and page references;
+- advocate can confirm, correct, reject or defer points;
+- unreviewed candidates are not silently promoted to confirmed information;
+- confirmed points retain source provenance and review history;
+- discrepancies are worded neutrally and remain subject to advocate determination;
+- chronology, evidence mapping and Case Intelligence distinguish source statements, allegations, inferences and unresolved conflicts;
+- local save/reopen, backup and restore work reliably;
+- tested translation language pairs work without external APIs;
+- interrupted processing and incremental additions recover safely;
+- privacy tests show no unapproved case-data egress;
+- supported document-size limits and known browser/device limitations are documented.
 
-## 13. Open decisions before implementation
+## 15. Deferred decisions
 
-1. Preferred cross-platform desktop application shell and programming language.
-2. Whether the first release stores matter data in an encrypted database, encrypted file container, or both.
-3. Supported document formats beyond PDF, DOCX, TXT and images.
-4. Initial language set and OCR language coverage.
-5. Whether model acquisition is user-managed/manual or downloaded through an explicit in-app workflow.
-6. Minimum supported macOS versions and Apple Silicon/Intel scope after compatibility testing.
-7. Minimum supported Windows 11 hardware profiles and GPU/CPU fallback behaviour.
-8. Which QVAC version, models and hardware profiles pass proof-of-compatibility tests on both macOS and Windows.
-9. Whether a future mobile companion is justified and, if so, its exact transfer-only scope.
-
-No implementation stack should be frozen until these decisions and the QVAC proof of compatibility are reviewed.
-
-No implementation stack should be frozen until these decisions and the QVAC proof of compatibility are reviewed.
-
-
-## 14. Chronology & Case Intelligence
-
-Chronology is a first-class LocalJuris capability. It has two related views:
-
-1. **Document chronology:** a register ordered by relevant document dates (creation, execution, issue, receipt, filing, service or order date).
-2. **Event chronology:** a matter-wide timeline of events extracted from multiple documents, each linked to its supporting source passage.
-
-Each candidate event should retain its description, event category, original date expression, normalised date or range, date role/type, precision, certainty/status, related entities, extraction method, warnings, review status and one or more source locators (document, page and passage/region where available).
-
-Rules:
-- Never confuse a document date with the date of the event it describes.
-- Preserve conflicting date accounts as separate source-linked assertions; do not silently reconcile them.
-- Preserve original date expressions and do not invent missing precision for partial, relative or undated references.
-- Distinguish machine-extracted candidate events from user-confirmed events.
-- Permit user correction, rejection, merging and annotation with a local audit trail; never alter the original source.
-- Timeline entries and answers to chronology questions must link to supporting passages and disclose uncertainty or incomplete source coverage.
-
-The chronology engine, event data model, deterministic date normalisation and ordering, conflict handling, provenance, filtering and timeline UI belong to LocalJuris. QVAC may assist with candidate event/date extraction and grounded summarisation, but must not own or silently determine the canonical chronology.
+The following remain subject to proof-of-capability tests: exact browser APIs and libraries, OPFS support strategy, local translation engine and supported language pairs, whether any browser-local generative model is feasible, and practical document-size limits. No unproven capability should be represented as complete.
