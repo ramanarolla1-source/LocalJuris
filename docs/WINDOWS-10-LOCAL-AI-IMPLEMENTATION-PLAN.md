@@ -1,3 +1,8 @@
+> **SUPERSEDED — NOT PART OF THE CURRENT PRODUCT PLAN**  
+> This document is retained only as historical research. The current product is a browser-based Individual Mode application. A desktop runtime, Ollama, QVAC and mandatory local AI model installation are excluded from the approved MVP. Do not use this document to guide implementation. See [PRODUCT-TECHNICAL-SPEC.md](PRODUCT-TECHNICAL-SPEC.md) and [MVP-AND-TEST-PLAN.md](MVP-AND-TEST-PLAN.md).
+
+---
+
 # LocalJuris — Windows 10 Local AI Runtime Implementation Plan
 
 **Status:** Implementation planning; no runtime installed or integrated  
