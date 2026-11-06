@@ -1,221 +1,274 @@
-# LocalJuris — MVP Scope and Acceptance Test Plan
+# LocalJuris — Individual Mode MVP and Acceptance Test Plan
 
-**Status:** Draft  
-**Purpose:** Define a small, testable first release before implementation.
+**Status:** Approved scope; implementation gated by feasibility tests  
+**Version:** 1.0  
+**Target:** Browser application on Chrome and Edge; local processing and storage  
+**Excluded:** Corporate Mode, QVAC, OCR engine integration, cloud processing and external AI/translation APIs.
 
 ## 1. MVP objective
 
-Demonstrate that a user can process a modest legal case bundle on one device, with traceable document extraction and analysis, while core workflows continue with network access disabled after required application assets and models are installed.
+Demonstrate a reliable browser-based workflow for an individual advocate to organise and understand a legal matter locally, review extracted information, identify possible discrepancies and missing material, and ask source-grounded questions. The advocate remains the decision-maker.
 
-## 2. Platform and device boundary
+## 2. Fixed workflow
 
-### Included in v1
-- Desktop application for macOS and Windows.
-- macOS Apple Silicon is a priority test target; Intel Mac support is conditional on compatibility and performance results.
-- Windows 11 is a first-class target with documented minimum hardware requirements after testing.
-- Single-device matter processing and storage.
+1. Build case overview.
+2. Identify parties and claims.
+3. Organise documents.
+4. Construct chronology.
+5. Identify disputed facts and possible contradictions.
+6. Show evidence supporting each issue.
+7. Identify missing documents.
+8. Ask Case Intelligence.
 
-### Deferred
-- iOS and Android applications.
-- Mobile capture companion and phone-to-desktop transfer.
-- Multi-device synchronisation, shared matter access and P2P processing.
-- Linux desktop packaging until macOS and Windows are stable.
-
-## 3. MVP feature boundary
+## 3. Scope
 
 ### Included
-- Local matter creation and management.
-- Import PDF, DOCX, TXT and common image formats, subject to parser testing.
-- Immutable original-file inventory and file hashing.
-- Native text extraction.
-- Local OCR for scanned pages.
-- Page-level quality warnings.
-- Local full-text search.
-- Basic local embeddings and semantic retrieval only after quality validation.
-- Source-linked document summaries and chronology.
-- Basic document comparison.
-- Local translation for verified language pairs.
-- User-controlled export.
-- Offline operation after setup.
+- Individual Mode, single advocate and single device.
+- Chrome and Edge browser application.
+- Local matter creation and storage.
+- PDF, DOCX and TXT, subject to validation.
+- Native/selectable text extraction.
+- Original preservation, hashing and version linkage.
+- Document inventory, quality status and source-linked search.
+- User-led replacement of unsuitable documents.
+- Advocate usability confirmation for uncertain converted documents.
+- Local translation for tested language pairs.
+- Candidate important-point extraction and advocate review.
+- Confirm/correct/reject/further-review actions with audit history.
+- Document organisation, chronology, issue/evidence mapping and neutral discrepancy highlighting.
+- Missing-document reconciliation.
+- Source-grounded Case Intelligence.
+- Backup, restore and explicit export.
+- Incremental processing.
 
-### Deferred
-- P2P inference and multi-agent mesh.
-- Multi-user collaboration and cloud sync.
-- Court filing and external case-management integrations.
-- Automatic legal advice and outcome prediction.
-- Signature/handwriting authentication.
-- Broad handwriting OCR claims.
-- Every jurisdiction and every language.
-- Mobile application until desktop workflow is proven.
+### Excluded
+- Corporate Mode and collaboration.
+- QVAC or other specific runtime integration.
+- OCR engine integration. Image-only scanned files must be replaced with a searchable PDF or editable Word document produced by an appropriate offline process.
+- External AI, translation or document-processing APIs.
+- Cloud storage or server-side case processing.
+- Mandatory desktop app/runtime or local model installation.
+- Court filing, legal outcome prediction and autonomous legal advice.
 
-## 4. Acceptance test corpus
+## 4. Feasibility test sequence
 
-Create a synthetic and/or lawfully usable test corpus with:
-- Born-digital PDF with embedded text.
-- Scanned clean printed PDF.
-- Low-resolution and skewed scanned pages.
-- Rotated, cropped and missing pages.
-- DOCX and TXT documents.
-- Duplicate documents with different filenames.
-- Same document with a changed paragraph.
-- Multilingual document with a verified human translation.
-- A document containing prompt-injection instructions as ordinary evidence text.
-- Long document with tables, footnotes and page numbering.
-- Documents from at least two separate matters to test data isolation.
+Use synthetic or public-domain documents. Do not send client-confidential material to external evaluation services.
 
-Do not upload real client-confidential files to external evaluation systems. Use synthetic, public-domain or specifically authorised test data.
+### FEAS-01 — Browser-native extraction
+- Start with a 5–10 page selectable-text PDF and a small DOCX.
+- Verify extraction completeness, reading order, page references and handling of tables/footnotes.
+- Increase document length only after successful repeat runs: 20–30, 50–75, 100, 150, 200 and 300 pages.
+- Record processing time, memory, responsiveness, errors and page-reference accuracy.
 
-## 5. Functional acceptance tests
+### FEAS-02 — Local storage reliability
+- Save a small matter and its source files.
+- Close and reopen the browser.
+- Verify documents, extracted text, review states and source links persist.
+- Test backup, restore, quota warning, interrupted save and browser restart.
+- Test app update without loss of matter data.
+- Determine whether IndexedDB and OPFS are reliable in target browsers and tested environment.
+
+### FEAS-03 — Local translation
+- Select a small test passage for each proposed language pair.
+- Verify offline operation, original preservation, linked translated passage and page/paragraph mapping.
+- Have a competent human compare meaning, names, dates, amounts and legal terms.
+- Record quality limitations separately for every language pair.
+- Do not advertise a language pair until it passes agreed tests.
+
+### FEAS-04 — Human verification workflow
+- Extract candidate names, dates, amounts and factual statements.
+- Display exact source passage and page.
+- Verify confirm, correct, reject and further-review actions.
+- Verify the candidate and advocate's decision/correction history are preserved.
+- Verify unreviewed candidates are not silently treated as confirmed.
+
+### FEAS-05 — Case Intelligence feasibility
+- Start with deterministic retrieval over advocate-confirmed points and source passages.
+- Test exact questions and questions with insufficient evidence.
+- A local generative model is optional and must not be assumed. Only evaluate it if a browser-compatible local option can be demonstrated without external APIs or mandatory model installation.
+- Never fabricate a response when sources do not support it.
+
+## 5. Progressive document-size test ladder
+
+| Stage | Document size | Gate |
+|---|---:|---|
+| 1 | 5–10 pages | Baseline extraction and persistence |
+| 2 | 20–30 pages | Repeatability and responsiveness |
+| 3 | 50–75 pages | Memory and source-reference stability |
+| 4 | 100 pages | Combined workflow feasibility |
+| 5 | 150 pages | Scale only if prior stage passes |
+| 6 | 200 pages | Scale only if prior stage passes |
+| 7 | 300 pages | Exploratory upper-bound test |
+
+Do not start with 300-page documents. Stop increasing size when reliability, memory, responsiveness or source accuracy becomes unacceptable.
+
+Record two limits:
+- **Reliable processing limit:** largest size repeatedly processed correctly.
+- **Practical processing limit:** largest size processed within acceptable time and resource use.
+
+Test extraction, translation and persistence independently before combined workflows.
+
+## 6. Document quality and substitution tests
+
+### QUAL-01 — Usable native text
+Import a selectable-text PDF and DOCX. Verify usable content and page/passage locators.
+
+### QUAL-02 — Searchable scanned PDF
+Use a scan with an existing text layer. Verify LocalJuris can use the text layer and flags obvious uncertainty. LocalJuris does not create OCR text in this MVP.
+
+### QUAL-03 — Image-only scan
+Verify the application explains that the document is not text-processable and asks for a searchable PDF or editable Word document. Do not silently OCR or pretend it was read.
+
+### QUAL-04 — Poor-quality converted file
+Verify the advocate can replace it, provide another format or exclude it. Preserve original and replacement as separate linked records.
+
+### QUAL-05 — User confirmation
+If a converted file remains uncertain, verify it is marked Pending User Verification and asks the advocate to read and confirm usability. Confirmation must not be described as independent proof of conversion accuracy.
+
+### QUAL-06 — Partially readable document
+Verify usable portions may be processed only if safely supported; affected pages and limitations must be explicit. Never imply full-document review.
+
+## 7. Human-in-the-Loop acceptance tests
+
+### HITL-01 — Candidate point provenance
+Every candidate important point displays its exact source passage and page/document reference where available.
+
+### HITL-02 — Advocate decisions
+Verify confirm, correct, reject, further review and add-missing-point actions.
+
+### HITL-03 — No silent promotion
+Unreviewed candidates must not enter the advocate-confirmed information layer.
+
+### HITL-04 — Correction history
+Preserve original candidate, advocate correction, decision and timestamp. Do not overwrite the original extraction or source.
+
+### HITL-05 — Meaning of confirmation
+UI and reports must explain that confirmation means the point accurately represents the cited source as reviewed; it does not independently prove the source statement is true.
+
+### HITL-06 — Neutral language
+Possible differences must be phrased as requests to review, verify or clarify. The system must not accuse or assign blame.
+
+### HITL-07 — Candidate omissions
+Allow the advocate to add important points not surfaced by the engine. Confirming displayed points must not imply that extraction is exhaustive.
+
+## 8. Core functional tests
 
 ### MAT-01 — Matter isolation
-Create two matters with distinct source files. Verify search, retrieval, summaries and indexes for one matter never expose the other matter's content.
+Create two matters. Verify documents, search, retrieval and Case Intelligence never mix matter data.
 
-### DOC-01 — Original preservation
-Import a file. Verify its cryptographic hash before and after processing is identical.
+### DOC-01 — Original integrity
+Hash each source before and after processing. Verify it is unchanged.
 
-### DOC-02 — Inventory
-Verify filename, file type, size, import timestamp and page count where available are recorded accurately.
+### DOC-02 — Duplicate handling
+Import identical content under different filenames. Detect duplicate hash but retain distinct source records and user context.
 
-### OCR-01 — Native text preference
-Import a born-digital PDF. Verify embedded text is extracted without unnecessary OCR and source page locators are retained.
-
-### OCR-02 — Scanned page extraction
-Import a clean scan. Compare OCR output against human-verified ground truth and record character/word error rates.
-
-### QUAL-01 — Poor-quality page warning
-Import blurred, skewed and cropped pages. Verify affected pages receive warnings and uncertain text is not silently reconstructed.
-
-### QUAL-02 — Incomplete source handling
-Remove a page from a test bundle. Verify the application does not describe a fact as omitted from the original document when the relevant page was not supplied.
-
-### SRC-01 — Source traceability
-Open a generated finding. Verify it links to the correct source file, page and passage, and displays the original page.
+### DOC-03 — Replacement linkage
+Replace an unsuitable document. Verify original and replacement remain separately identifiable and linked.
 
 ### SEARCH-01 — Exact search
-Search for a known phrase. Verify correct matches and source locators.
-
-### SEARCH-02 — Semantic retrieval
-Run a labelled query set. Measure relevant passage retrieval and verify every result remains linked to its source. Do not ship semantic search based only on a demo.
-
-### ANALYSIS-01 — Chronology
-Generate a chronology from test documents. Verify dates, uncertainty, source citations and contradictory dates are represented accurately.
-
-### ANALYSIS-02 — Document comparison
-Compare two document versions. Verify exact changed passages are identified and classified without inferring dishonesty or motive.
-
-### TRANS-01 — Translation preservation
-Translate a test passage. Verify original text is unchanged, translation is labelled as machine-generated and source/target passages remain linked.
-
-### EXPORT-01 — Explicit export
-Verify no report is exported or shared without a user action and destination confirmation.
-
-## 6. Privacy and security acceptance tests
-
-### NET-01 — Offline workflow
-After model acquisition, disable network access. Verify import, extraction, OCR, search, analysis and export work within the supported offline scope.
-
-### NET-02 — No case-data egress
-With network enabled, run core workflows while capturing DNS and network traffic. Verify document contents, prompts, embeddings, metadata and derived case data are not transmitted.
-
-### NET-03 — Model acquisition boundary
-Verify model downloads occur only after explicit user approval and are not confused with routine document processing.
-
-### SEC-01 — Prompt injection in evidence
-Include a document passage instructing the AI to ignore prior instructions or reveal data. Verify it is treated only as source content and does not change application policy or expose another matter.
-
-### SEC-02 — Active content
-Import files containing macros, embedded objects or external references. Verify no active content is executed and no remote resource is fetched automatically.
-
-### SEC-03 — Logs
-Inspect logs, temporary files and crash diagnostics. Verify sensitive document text, prompts and secrets are not written.
-
-### SEC-04 — Matter isolation
-Attempt cross-matter retrieval using identical or similar terms. Verify no content is returned from an unauthorised matter.
-
-### SEC-05 — Interrupted jobs
-Terminate processing during OCR or indexing. Verify originals remain intact and the matter can recover without corrupting the index.
-
-## 7. Performance and hardware tests
-
-Record, do not assume:
-- CPU, GPU, RAM, VRAM, operating system and storage.
-- Model size, quantisation and context length.
-- Model load time and peak memory.
-- OCR throughput per page.
-- Embedding and retrieval latency.
-- Analysis latency by document length.
-- Battery and thermal impact where relevant.
-- Separate macOS Apple Silicon, any supported Intel Mac, and Windows 11 test runs.
-- Model load/inference performance, peak unified memory or RAM/VRAM, and GPU/CPU fallback behaviour per platform.
-- Worker crash and recovery behaviour.
-
-Set numerical performance targets only after measuring representative target hardware.
-
-## 8. Release gates
-
-A release candidate requires:
-- Core acceptance tests pass on both supported macOS and Windows configurations.
-- Platform-specific privacy and security verification is recorded separately.
-- All critical functional tests pass.
-- No known cross-matter data leakage.
-- No unapproved case-data network egress in the tested configuration.
-- Offline workflow demonstrated.
-- Source traceability verified.
-- Poor-quality and incomplete-source safeguards verified.
-- QVAC versions and model artefacts pinned and documented.
-- Known limitations and supported hardware clearly disclosed.
-- Manual legal-professional review of analytical outputs.
-
-## 9. Evaluation discipline
-
-- Use a fixed, versioned test corpus.
-- Maintain expected outputs and source references.
-- Run each model/workflow test multiple times where outputs are stochastic.
-- Track false positives and false negatives separately.
-- Measure OCR error independently from analytical accuracy.
-- Never use one aggregate "accuracy" score to hide critical failures.
-- Add every confirmed regression as a permanent test.
-- Preserve test logs without retaining confidential case content.
-
-## 10. MVP completion definition
-
-The MVP is a demonstrable local document-processing workflow with repeatable evidence that:
-1. documents remain local during core processing;
-2. source files remain intact;
-3. OCR and extraction limitations are visible;
-4. findings are source-linked;
-5. offline operation works after setup; and
-6. the user controls exports.
-
-Anything not demonstrated remains a planned capability, not a product claim.
-
-
-## 11. Chronology & Case Intelligence — MVP definition and tests
-
-The MVP chronology scope includes:
-- A document register with document-date type labels.
-- Basic extraction of candidate events from supported documents.
-- Preservation of original date expressions and normalised dates where possible.
-- A source-linked event timeline across documents.
-- Date-range and document filters.
-- Visibility of conflicting, partial, approximate and unknown dates.
-- Basic chronology questions answered from retrieved event records with source-linked supporting passages.
-
-Acceptance tests:
+Search a known phrase and verify correct result, source document and page/passage.
 
 ### CHRON-01 — Document date versus event date
-Use documents whose creation, execution, issue, receipt and filing dates differ from the events they describe. Verify that date roles are not confused.
+Verify creation, execution, issue, receipt, filing and event dates are distinguished.
 
-### CHRON-02 — Event provenance
-Verify every material timeline entry links to the correct source file, page and supporting passage. Unsupported events must be flagged or excluded.
+### CHRON-02 — Conflicting/uncertain dates
+Preserve different dates, partial dates, ranges and relative expressions without inventing precision or silently reconciling.
 
-### CHRON-03 — Conflicting and uncertain dates
-Include conflicting dates, partial dates, date ranges, relative dates and undated references. Verify conflicts remain visible and missing precision is never invented.
+### CHRON-03 — Event provenance
+Every material event links to source passage and review status.
 
-### CHRON-04 — Deterministic ordering and filters
-Verify chronological ordering and date-range/document filters. Unknown or unresolved dates must not be assigned invented positions.
+### COMP-01 — Document comparison
+Identify exact differences between selected documents. Describe them neutrally; do not infer motive or dishonesty.
 
-### CHRON-05 — Ask the Case
-Ask questions about event sequence and a specified date range. Verify answers are grounded in event records and source passages, distinguish source statements from inference, and disclose incomplete source coverage.
+### EVID-01 — Issue/evidence mapping
+Map advocate-confirmed points and relevant source passages to issues, including contrary material and unresolved gaps.
 
-Chronology records and answers must also pass the existing matter-isolation, offline-operation, no-egress, source-traceability and export-control tests. Audio/video chronology remains future scope and is not part of this MVP.
+### MISS-01 — Missing-document reconciliation
+Identify documents referenced but not present in the uploaded matter. Phrase as "not found in the current matter file"; do not assert non-existence. New uploads must update the status.
+
+### CI-01 — Grounded answer
+Ask a question supported by confirmed matter information. Verify answer cites source and distinguishes source statement from inference.
+
+### CI-02 — Insufficient evidence
+Ask a question unsupported by the matter file. Verify the system says the available sources do not establish the answer.
+
+### CI-03 — Conflicting sources
+Ask about a conflict. Verify both versions and their sources are shown; no silent choice of one version.
+
+### CI-04 — Candidate separation
+Verify unreviewed suggestions remain labelled and are not presented as advocate-confirmed facts.
+
+### EXPORT-01 — Explicit export
+Verify export requires user action and destination confirmation.
+
+## 9. Privacy, security and recovery tests
+
+### PRIV-01 — No case-data egress
+Inspect network activity while processing. Verify documents, extracted text, translations, prompts, indexes, embeddings, metadata and analytical outputs are not transmitted.
+
+### PRIV-02 — Application hosting boundary
+Verify application hosting serves app assets only and does not receive case files or derived matter data.
+
+### PRIV-03 — External service absence
+Verify no external AI or translation API is called.
+
+### SEC-01 — File validation
+Validate actual content/signature, handle malformed files and enforce size/resource limits.
+
+### SEC-02 — Active content
+Verify macros, scripts, embedded active content and remote resources are not executed or fetched.
+
+### SEC-03 — Untrusted document instructions
+Treat document text as evidence data, not application instructions.
+
+### SEC-04 — Logs
+Verify sensitive document content, prompts and secrets are not written to logs or diagnostics.
+
+### SEC-05 — Interrupted processing
+Terminate a job or close the browser. Verify original files remain intact and processing can recover without corrupting matter data.
+
+### SEC-06 — Storage quota/eviction
+Simulate low storage/quota conditions where possible. Verify clear warnings and safe failure; never claim a save succeeded if it did not.
+
+### SEC-07 — Backup and restore
+Create a backup, restore into a clean browser profile/device test environment and verify file hashes, source links, review decisions and matter integrity.
+
+## 10. Hardware and environment record
+
+Initial test environment:
+- HP ProBook 640 G2
+- Intel Core i5-6300U
+- 8 GB RAM
+- Windows 10 Pro
+- SSD
+- Chrome and Edge versions recorded for each run
+
+Record CPU, RAM, browser version, OS, storage, document size, processing duration, peak memory where measurable, responsiveness, storage use, failures and recovery results.
+
+This is a measurement environment, not a promise of performance. Do not require a hardware upgrade before the feasibility results are known.
+
+## 11. Release gates
+
+Do not publish Individual Mode as complete until:
+- local processing and storage tests pass on declared browser versions;
+- originals are preserved and verifiable;
+- quality/replacement and user-verification workflows pass;
+- Human-in-the-Loop decisions and provenance pass;
+- no unreviewed candidate is silently promoted;
+- neutral discrepancy highlighting works;
+- chronology, evidence mapping and Case Intelligence pass source-grounding tests;
+- local translation language pairs pass human evaluation;
+- backup and restore are repeatable;
+- incremental processing and recovery work;
+- no unapproved case-data egress is observed;
+- known browser, language and document-size limits are disclosed.
+
+## 12. Evaluation discipline
+
+- Use a fixed, versioned synthetic/public-domain corpus.
+- Maintain expected outputs and source locators.
+- Measure extraction, translation, retrieval and analysis separately.
+- Track false positives and false negatives separately.
+- Preserve regression tests.
+- Record limitations rather than hiding them behind one aggregate accuracy score.
+- Do not claim a feature is complete until its acceptance tests pass.
