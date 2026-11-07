@@ -15,7 +15,7 @@ Do not describe browser-local processing as automatically air-gapped, permanentl
 Treat all of the following as confidential matter data:
 - original documents and converted/replacement versions;
 - extracted text, page content and source passages;
-- translations, annotations and user corrections;
+- annotations and user corrections;
 - candidate points and advocate verification decisions;
 - chronology, issue/evidence mapping, possible discrepancies and missing-document records;
 - prompts, Case Intelligence questions and answers;
@@ -30,8 +30,8 @@ Operational information may also reveal sensitive activity. Keep it local and av
 - Process and store matter data on the user's device.
 - No LocalJuris document-processing backend.
 - No cloud document storage.
-- No external AI or translation API.
-- No upload of case documents, extracted text, translations, prompts, indexes, embeddings, metadata or analytical outputs.
+- No external AI, OCR or translation API.
+- No upload of case documents, extracted text, prompts, indexes, embeddings, metadata or analytical outputs.
 - No cross-device sync, shared workspace or collaboration.
 - Application hosting is limited to delivery of application assets and must not receive matter data.
 
@@ -66,7 +66,7 @@ The product must not claim browser storage is equivalent to a normal computer fo
 - Avoid automatic fetching of external references in documents.
 - Ensure malformed files fail safely.
 
-Image-only scans are outside MVP text extraction because OCR is deferred. Ask the user for a searchable PDF or editable Word document; do not silently claim the scan was processed.
+Image-only scans are outside MVP text extraction because OCR is deferred. Ask the user for a searchable PDF or editable Word document prepared by the user using an appropriate tool; do not silently claim the scan was processed. Non-English documents are not substantively processed. The user must arrange an English translation and submit it; identify that translation as user-provided and do not represent it as independently verified by LocalJuris.
 
 ## 6. Human verification and audit trail
 
@@ -91,9 +91,9 @@ Image-only scans are outside MVP text extraction because OCR is deferred. Ask th
 ## 8. Network verification
 
 Before making a privacy claim:
-- inspect browser network activity during import, extraction, translation, review, search, chronology and Case Intelligence;
+- inspect browser network activity during import, extraction, review, search, chronology and Case Intelligence;
 - verify no matter data is sent to the application host or third parties;
-- verify no external AI or translation API is called;
+- verify no external AI, OCR or translation API is called;
 - test with network enabled and inspect requests, DNS and relevant connections;
 - test local workflows with network disabled where the chosen components are expected to support offline use;
 - repeat after dependency or application updates.
@@ -104,7 +104,7 @@ A configuration flag alone is not proof of no data egress.
 
 Test:
 - browser close/reopen;
-- interrupted extraction and translation;
+- interrupted extraction;
 - interrupted writes;
 - low storage/quota conditions;
 - application update;
