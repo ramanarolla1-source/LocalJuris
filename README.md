@@ -31,25 +31,31 @@ LocalJuris is a browser-based legal document organisation and intelligence appli
 - PDF, DOCX and TXT, subject to validation.
 - Native/selectable text extraction.
 - Document quality validation and user-led replacement.
-- Local translation only for tested language pairs.
 - Advocate review, correction and confirmation of extracted points.
 - Chronology, evidence mapping, neutral discrepancy highlighting and source-grounded Case Intelligence.
 - Local backup, restore and explicit export.
+
+## Language and input requirements
+
+- English-only substantive document processing.
+- Users are responsible for obtaining English translations of non-English case documents and submitting those translations where the documents are integral to the matter.
+- Users are responsible for preparing searchable text versions of image-only scans. LocalJuris does not perform OCR in this release.
+- User-provided translations must be identified as such and must not be represented as independently verified by LocalJuris.
 
 ## Explicit exclusions from this phase
 
 - Corporate Mode and collaboration.
 - QVAC.
-- OCR engine integration.
+- Built-in OCR and scanned-document conversion.
 - Cloud document processing/storage.
-- External AI and translation APIs.
+- External AI, OCR and translation APIs.
 - Mandatory desktop application/runtime or local AI model installation.
 
-Image-only scans must be replaced with a searchable PDF or editable Word document prepared by an appropriate offline process. OCR is not part of the MVP.
+Only English documents containing usable, digitally readable text can be substantively processed. Image-only scans must be converted by the user into a searchable PDF or editable Word document using an appropriate external/offline tool. Documents in other languages must be translated into English by the user before submission. LocalJuris does not provide OCR or translation in the initial release.
 
 ## Development status
 
-The repository contains an early UI prototype. Its presence does not mean the document-processing, persistence, translation, verification or Case Intelligence engines are implemented. Work proceeds through feasibility tests and acceptance gates documented in `docs/MVP-AND-TEST-PLAN.md`.
+The repository contains an early UI prototype. Its presence does not mean the document-processing, persistence, verification or Case Intelligence engines are implemented. Work proceeds through feasibility tests and acceptance gates documented in `docs/MVP-AND-TEST-PLAN.md`.
 
 ## Key documents
 
