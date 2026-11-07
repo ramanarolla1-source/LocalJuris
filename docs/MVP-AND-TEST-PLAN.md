@@ -1,9 +1,9 @@
 # LocalJuris — Individual Mode MVP and Acceptance Test Plan
 
 **Status:** Approved scope; implementation gated by feasibility tests  
-**Version:** 1.0  
+**Version:** 1.1  
 **Target:** Browser application on Chrome and Edge; local processing and storage  
-**Excluded:** Corporate Mode, QVAC, OCR engine integration, cloud processing and external AI/translation APIs.
+**Excluded:** Corporate Mode, QVAC, built-in OCR, translation, cloud processing and external AI/OCR/translation APIs.
 
 ## 1. MVP objective
 
@@ -32,7 +32,6 @@ Demonstrate a reliable browser-based workflow for an individual advocate to orga
 - Document inventory, quality status and source-linked search.
 - User-led replacement of unsuitable documents.
 - Advocate usability confirmation for uncertain converted documents.
-- Local translation for tested language pairs.
 - Candidate important-point extraction and advocate review.
 - Confirm/correct/reject/further-review actions with audit history.
 - Document organisation, chronology, issue/evidence mapping and neutral discrepancy highlighting.
@@ -44,8 +43,8 @@ Demonstrate a reliable browser-based workflow for an individual advocate to orga
 ### Excluded
 - Corporate Mode and collaboration.
 - QVAC or other specific runtime integration.
-- OCR engine integration. Image-only scanned files must be replaced with a searchable PDF or editable Word document produced by an appropriate offline process.
-- External AI, translation or document-processing APIs.
+- Built-in OCR and scanned-document conversion. Image-only scanned files must be converted by the user into a searchable PDF or editable Word document using an appropriate tool.
+- External AI, OCR, translation or document-processing APIs.
 - Cloud storage or server-side case processing.
 - Mandatory desktop app/runtime or local model installation.
 - Court filing, legal outcome prediction and autonomous legal advice.
@@ -68,12 +67,13 @@ Use synthetic or public-domain documents. Do not send client-confidential materi
 - Test app update without loss of matter data.
 - Determine whether IndexedDB and OPFS are reliable in target browsers and tested environment.
 
-### FEAS-03 — Local translation
-- Select a small test passage for each proposed language pair.
-- Verify offline operation, original preservation, linked translated passage and page/paragraph mapping.
-- Have a competent human compare meaning, names, dates, amounts and legal terms.
-- Record quality limitations separately for every language pair.
-- Do not advertise a language pair until it passes agreed tests.
+### FEAS-03 — English-only input validation
+
+- Verify that digitally readable English PDF, DOCX and TXT files can be ingested and processed within declared limits.
+- Verify that image-only scans are identified as not text-processable and the user is asked to provide a searchable PDF or editable Word document.
+- Verify that non-English documents are not silently analysed; explain that the user must provide an English translation.
+- Verify user-provided English translations can be labelled distinctly from original English documents.
+- Do not claim LocalJuris performed or verified external OCR or translation.
 
 ### FEAS-04 — Human verification workflow
 - Extract candidate names, dates, amounts and factual statements.
@@ -106,7 +106,7 @@ Record two limits:
 - **Reliable processing limit:** largest size repeatedly processed correctly.
 - **Practical processing limit:** largest size processed within acceptable time and resource use.
 
-Test extraction, translation and persistence independently before combined workflows.
+Test extraction and persistence independently before combined workflows.
 
 ## 6. Document quality and substitution tests
 
@@ -204,13 +204,13 @@ Verify export requires user action and destination confirmation.
 ## 9. Privacy, security and recovery tests
 
 ### PRIV-01 — No case-data egress
-Inspect network activity while processing. Verify documents, extracted text, translations, prompts, indexes, embeddings, metadata and analytical outputs are not transmitted.
+Inspect network activity while processing. Verify documents, extracted text, prompts, indexes, embeddings, metadata and analytical outputs are not transmitted.
 
 ### PRIV-02 — Application hosting boundary
 Verify application hosting serves app assets only and does not receive case files or derived matter data.
 
 ### PRIV-03 — External service absence
-Verify no external AI or translation API is called.
+Verify no external AI, OCR or translation API is called.
 
 ### SEC-01 — File validation
 Validate actual content/signature, handle malformed files and enforce size/resource limits.
@@ -257,7 +257,6 @@ Do not publish Individual Mode as complete until:
 - no unreviewed candidate is silently promoted;
 - neutral discrepancy highlighting works;
 - chronology, evidence mapping and Case Intelligence pass source-grounding tests;
-- local translation language pairs pass human evaluation;
 - backup and restore are repeatable;
 - incremental processing and recovery work;
 - no unapproved case-data egress is observed;
@@ -267,7 +266,7 @@ Do not publish Individual Mode as complete until:
 
 - Use a fixed, versioned synthetic/public-domain corpus.
 - Maintain expected outputs and source locators.
-- Measure extraction, translation, retrieval and analysis separately.
+- Measure extraction, retrieval and analysis separately.
 - Track false positives and false negatives separately.
 - Preserve regression tests.
 - Record limitations rather than hiding them behind one aggregate accuracy score.
