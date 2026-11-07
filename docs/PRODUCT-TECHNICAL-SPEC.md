@@ -33,7 +33,7 @@ LocalJuris is an assistant to the advocate, not a substitute for professional ju
 ### Explicitly deferred or excluded
 - Corporate Mode, team collaboration, roles, permissions and shared workspaces.
 - QVAC and all QVAC integration or runtime planning.
-- Built-in OCR and scanned-document conversion in the MVP.
+- Built-in OCR and scanned-document conversion.
 - Cloud document storage, cloud document processing and external AI, OCR or translation APIs.
 - Mandatory desktop shell, desktop runtime or local AI model installation.
 - Court filing, external case-management integrations and automatic communication.
