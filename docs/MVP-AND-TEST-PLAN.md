@@ -73,6 +73,7 @@ Use synthetic or public-domain documents. Do not send client-confidential materi
 - Verify that image-only scans are identified as not text-processable and the user is asked to provide a searchable PDF or editable Word document.
 - Verify that non-English documents are not silently analysed; explain that the user must provide an English translation.
 - Verify user-provided English translations can be labelled distinctly from original English documents.
+- Verify that source-language originals can be retained as reference attachments without being represented as substantively processed.
 - Do not claim LocalJuris performed or verified external OCR or translation.
 
 ### FEAS-04 — Human verification workflow
@@ -114,7 +115,7 @@ Test extraction and persistence independently before combined workflows.
 Import a selectable-text PDF and DOCX. Verify usable content and page/passage locators.
 
 ### QUAL-02 — Searchable scanned PDF
-Use a scan with an existing text layer. Verify LocalJuris can use the text layer and flags obvious uncertainty. LocalJuris does not create OCR text in this MVP.
+Use a user-prepared searchable PDF containing an existing text layer. Verify LocalJuris extracts the available English text and preserves page references. LocalJuris does not create OCR text or assess the accuracy of an external OCR conversion in this MVP.
 
 ### QUAL-03 — Image-only scan
 Verify the application explains that the document is not text-processable and asks for a searchable PDF or editable Word document. Do not silently OCR or pretend it was read.
