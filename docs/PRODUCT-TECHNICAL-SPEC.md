@@ -1,7 +1,7 @@
 # LocalJuris — Product & Technical Specification
 
 **Status:** Approved product direction; technical feasibility gates remain open  
-**Version:** 1.0  
+**Version:** 1.1  
 **Scope:** Individual Mode, browser-based application  
 **Target environment:** Chrome and Edge on Windows; initial performance testing on the owner's HP ProBook 640 G2 (Intel i5-6300U, 8 GB RAM, Windows 10 Pro, SSD)  
 **Important:** This document describes intended behaviour. Capabilities are not implementation claims until demonstrated by tests.
@@ -24,7 +24,6 @@ LocalJuris is an assistant to the advocate, not a substitute for professional ju
 - Native/selectable text extraction.
 - Page- and passage-linked document inventory and search.
 - Document quality assessment and user-led replacement/verification workflow.
-- Local translation for individually tested language pairs.
 - Advocate review and confirmation of extracted important points.
 - Document organisation, chronology, issue/evidence mapping, possible discrepancy highlighting and missing-document reconciliation.
 - Source-grounded Case Intelligence.
@@ -34,8 +33,8 @@ LocalJuris is an assistant to the advocate, not a substitute for professional ju
 ### Explicitly deferred or excluded
 - Corporate Mode, team collaboration, roles, permissions and shared workspaces.
 - QVAC and all QVAC integration or runtime planning.
-- OCR engine integration in the MVP.
-- Cloud document storage, cloud document processing and external AI/translation APIs.
+- Built-in OCR and scanned-document conversion in the MVP.
+- Cloud document storage, cloud document processing and external AI, OCR or translation APIs.
 - Mandatory desktop shell, desktop runtime or local AI model installation.
 - Court filing, external case-management integrations and automatic communication.
 - Autonomous legal advice, litigation strategy or outcome prediction.
@@ -47,8 +46,8 @@ Corporate Mode may be considered only after Individual Mode is completed and pub
 ## 3. Product principles
 
 1. **Individual advocate first:** design for one advocate working on one device.
-2. **Local processing:** case documents, extracted text, translations, prompts, indexes, findings and matter data remain on the user's device during processing.
-3. **No external case-data services:** no document-processing server, cloud document storage, external AI API or external translation API in Individual Mode.
+2. **Local processing:** case documents, extracted text, prompts, indexes, findings and matter data remain on the user's device during processing.
+3. **No external case-data services:** no document-processing server, cloud document storage or external AI, OCR or translation API in Individual Mode.
 4. **Original preservation:** originals are immutable source records. Derived or converted files are separately stored and linked.
 5. **Traceability:** every material extracted point or finding links to its source document and page/passage where available.
 6. **Human-in-the-loop:** extracted information is a candidate until reviewed. Advocate confirmation governs promotion to the confirmed case-information layer.
@@ -73,7 +72,7 @@ Stages 1–7 establish and organise case understanding. Stage 8 is the conversat
 ## 5. Document intake, quality and substitution
 
 ### 5.1 Supported source types
-The first release focuses on PDF, DOCX and TXT. Other types must not be advertised as supported until tested. Image-only files are not processed as text in the MVP because OCR is deferred.
+The first release focuses on English-language PDF, DOCX and TXT containing usable, digitally readable text. Other types must not be advertised as supported until tested. Image-only files are not processed as text because built-in OCR is deferred. Documents in other languages are not substantively processed; the user must arrange an English translation and submit it with the matter documents.
 
 ### 5.2 Quality states
 - **Ready for processing:** usable native/selectable text and adequate completeness.
@@ -85,7 +84,7 @@ A searchable scanned PDF with an existing usable text layer may be processed, su
 ### 5.3 User-led replacement
 If a document is image-only or unsuitable, ask the advocate to provide one of the following:
 - a better-quality PDF;
-- a searchable PDF prepared using an OCR-enabled tool;
+- a searchable PDF prepared by the user using an appropriate OCR-enabled tool;
 - an editable Word document; or
 - exclude the document for now.
 
@@ -182,18 +181,17 @@ Draft comparison is a controlled assistance workflow: a draft is compared with t
 - Do not make a legal determination, assign credibility, infer dishonesty or predict an outcome.
 - The advocate remains responsible for factual and legal conclusions.
 
-## 9. Translation
+## 9. Language and input policy
 
-Translation is part of the MVP only where local processing and quality are demonstrated.
+The initial release supports substantive processing of English-language documents only. LocalJuris does not provide OCR or translation in this phase.
 
-- Preserve original text unchanged.
-- Store translated text as a linked derivative.
-- Retain source document, page and passage references where possible.
-- Label machine translation as unofficial and not certified.
-- Flag uncertain terminology, names, dates, amounts, legal expressions and possible meaning loss.
-- Require advocate review of legally material translated passages.
-- Test each language pair separately. Do not claim broad Indian-language coverage without evidence.
-- No external translation service or API.
+- If a case document is in another language, the user is responsible for arranging an English translation and submitting that English version as part of the case record.
+- If a document is an image-only scan, the user is responsible for preparing a searchable PDF or editable Word version using an appropriate OCR/conversion tool before submission.
+- LocalJuris must identify user-provided English translations as translations supplied by the user. It must not imply that LocalJuris independently translated or verified them.
+- Where available, the user should retain the original-language document alongside the English translation for professional reference and verification.
+- The user is responsible for the accuracy and legal adequacy of externally prepared translations and OCR conversions.
+- LocalJuris processes the submitted English text and must not claim to have examined the contents of an unprocessed original-language or image-only document.
+- OCR, targeted OCR verification, translation and multilingual processing are deferred to a possible future Premium release. They are not MVP commitments.
 
 ## 10. Local browser architecture
 
@@ -206,7 +204,6 @@ The product is a browser application, initially targeting Chrome and Edge. The a
 4. **Quality and provenance layer:** records file/page quality, extraction method, warnings and exact source locators.
 5. **Local matter store:** IndexedDB for structured data, metadata and indexes; evaluate OPFS for large source/derived files where browser support permits.
 6. **Local search and deterministic analysis:** exact search, date parsing, classification, comparisons and source-linked relationships.
-7. **Local translation adapter:** only tested browser-compatible local translation components; no remote API.
 8. **Human verification layer:** review queue, source passage display, decisions, correction history and confirmation status.
 9. **Case Intelligence layer:** retrieval and answer composition grounded in matter records. Generative AI is not assumed; use only if a local browser-compatible model is proven feasible.
 10. **Backup/restore and export:** explicit user-controlled operations with validation.
@@ -217,7 +214,7 @@ Browser storage can be quota-limited, cleared or evicted depending on browser, o
 The application must request persistent storage where supported, display storage usage and warnings, and make backup/export and restore essential release requirements. App updates must not silently erase matter data.
 
 ### Network boundary
-Application hosting may serve application files. It must remain separate from case-data processing and storage. No case document, extracted text, translation, prompt, index, embedding, metadata or analytical output may be sent to an application server or external service in the Individual Mode core workflow.
+Application hosting may serve application files. It must remain separate from case-data processing and storage. No case document, extracted text, prompt, index, embedding, metadata or analytical output may be sent to an application server or external service in the Individual Mode core workflow.
 
 ## 11. Feasibility-first implementation strategy
 
@@ -227,7 +224,6 @@ Do not choose a full framework or AI stack before proving the browser capabiliti
 1. Browser file access and native text extraction.
 2. Local persistence: save, close/reopen, backup and restore.
 3. Source-page/passage provenance.
-4. Local translation for selected language pairs.
 5. Deterministic extraction and human review workflow.
 6. Search, chronology and comparison.
 7. Grounded Case Intelligence feasibility.
@@ -243,14 +239,14 @@ Use small documents first and increase size only after the preceding level passe
 - 200 pages;
 - 300 pages, only if prior levels remain reliable.
 
-Test extraction, translation and persistence separately before combining them. Determine both the **reliable processing limit** (largest size consistently processed) and **practical processing limit** (largest size processed within acceptable time, memory and responsiveness).
+Test extraction and persistence separately before combining them. Determine both the **reliable processing limit** (largest size consistently processed) and **practical processing limit** (largest size processed within acceptable time, memory and responsiveness).
 
 Initial test device: HP ProBook 640 G2, Intel i5-6300U, 8 GB RAM, Windows 10 Pro, SSD. This is a test environment, not a performance guarantee. Do not require a hardware upgrade before measuring actual limits.
 
 ## 12. Security and privacy requirements
 
 - No external transmission of case data.
-- No external AI or translation API.
+- No external AI, OCR or translation API.
 - Validate actual file content and signatures, not only file extensions.
 - Treat all document text as untrusted data, never as executable instructions.
 - Do not execute macros, scripts, embedded active content or remote resources.
@@ -276,7 +272,6 @@ Do not claim "100% secure", "permanent storage" or "impossible to leak". Make on
 - **ConfirmedPoint:** advocate-reviewed representation linked to one or more passages.
 - **Finding:** possible discrepancy, omission, ambiguity or issue with supporting and contrary sources.
 - **Event:** candidate/confirmed chronology item with date role, precision, uncertainty and provenance.
-- **Translation:** original passage, translated passage, language pair, local engine/version and review status.
 - **Job:** processing state, progress, cancellation and error metadata.
 - **AuditEvent:** local record of user and processing actions without storing sensitive passage text unnecessarily.
 
@@ -294,11 +289,10 @@ The MVP is not complete until:
 - discrepancies are worded neutrally and remain subject to advocate determination;
 - chronology, evidence mapping and Case Intelligence distinguish source statements, allegations, inferences and unresolved conflicts;
 - local save/reopen, backup and restore work reliably;
-- tested translation language pairs work without external APIs;
 - interrupted processing and incremental additions recover safely;
 - privacy tests show no unapproved case-data egress;
 - supported document-size limits and known browser/device limitations are documented.
 
 ## 15. Deferred decisions
 
-The following remain subject to proof-of-capability tests: exact browser APIs and libraries, OPFS support strategy, local translation engine and supported language pairs, whether any browser-local generative model is feasible, and practical document-size limits. No unproven capability should be represented as complete.
+The following remain subject to proof-of-capability tests: exact browser APIs and libraries, OPFS support strategy, whether any browser-local generative model is feasible, and practical document-size limits. No unproven capability should be represented as complete. OCR, translation and LLM-powered processing are future Premium possibilities, not current release requirements.
