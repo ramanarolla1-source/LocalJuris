@@ -1,7 +1,7 @@
 # LocalJuris — Product & Technical Specification
 
 **Status:** Approved product direction; technical feasibility gates remain open  
-**Version:** 1.1  
+**Version:** 1.2  
 **Scope:** Individual Mode, browser-based application  
 **Target environment:** Chrome and Edge on Windows; initial performance testing on the owner's HP ProBook 640 G2 (Intel i5-6300U, 8 GB RAM, Windows 10 Pro, SSD)  
 **Important:** This document describes intended behaviour. Capabilities are not implementation claims until demonstrated by tests.
@@ -58,16 +58,16 @@ Corporate Mode may be considered only after Individual Mode is completed and pub
 
 ## 4. User workflow — fixed sequence
 
-1. **Build case overview:** create a matter and establish its basic context from supplied material.
-2. **Identify parties and claims:** identify candidate parties, roles, claims and reliefs with source references.
-3. **Organise documents:** inventory, classify, relate, search and review documents.
-4. **Construct chronology:** distinguish document dates from event dates and preserve conflicting accounts.
-5. **Identify disputed facts and possible contradictions:** surface differences, omissions, ambiguities and unresolved questions neutrally.
-6. **Show evidence supporting each issue:** map advocate-confirmed information and relevant source passages to issues, including contrary material.
-7. **Identify missing documents:** show expected or referenced material not present in the current matter file, without assuming it exists.
-8. **Ask Case Intelligence:** let the advocate ask questions answered from the matter's source-linked information, with uncertainty and coverage limitations disclosed.
+1. **Create the matter:** establish the matter and its basic context.
+2. **Import and assess documents:** validate format, language, readability and processing suitability; explain when a searchable text version or user-provided English translation is required.
+3. **Classify and organise:** create a complete Document Registry with document metadata, dates, date types, subjects, parties, engine remarks, advocate remarks, processing status and source links.
+4. **Extract and construct chronology:** identify candidate facts and events with page/passage provenance. Distinguish dates appearing on documents from dates of events and from import dates.
+5. **Identify gaps and discrepancies:** examine the processed matter record for referenced-but-absent documents, insufficient supporting material, inconsistent names, dates, amounts and descriptions, and unresolved questions. Present these as neutral findings, not conclusions.
+6. **Human Verification:** the advocate reviews candidate information and findings, adds missed points, and enters written instructions, explanations, corrections and clarifications in text. Each submission becomes a distinct, dated and attributed advocate-provided record in the same matter's Document Registry. No voice recording or audio storage is required.
+7. **Update the matter record:** link advocate-provided records to relevant documents, facts, events and findings; update the Matter Fact Ledger, chronology, issue/evidence mapping and discrepancy status while preserving original entries and history.
+8. **Case Intelligence:** answer questions from the current, processed Document Registry and linked matter records, distinguishing documentary statements, advocate-provided information, engine findings, inferences, professional determinations and unresolved issues.
 
-Stages 1–7 establish and organise case understanding. Stage 8 is the conversational Case Intelligence interface.
+The Document Registry is the unified, authoritative matter-information repository. It contains uploaded source documents and advocate-provided written records, but each record retains its provenance and source type. Case Intelligence must use the latest successfully processed registry state. New or changed records trigger incremental processing and targeted refresh of related facts, chronology, findings and indexes; the system need not reprocess every unchanged document for every question.
 
 ## 5. Document intake, quality and substitution
 
@@ -105,51 +105,63 @@ Where only some pages are readable, process only the usable portions if safe and
 
 ## 6. Human-in-the-Loop Verification Layer
 
-This is a core product capability, not an optional final check.
+This is a core product capability and an interactive investigation and reconciliation stage, not merely an approval screen.
 
-### 6.1 Two distinct confirmations
-**A. Document usability confirmation:** the advocate confirms that a questionable converted document is readable and usable.
+### 6.1 Document usability and information review
+**A. Document usability confirmation:** the advocate confirms whether a questionable converted document is sufficiently readable and complete for use.
 
-**B. Extracted-information confirmation:** after extraction, LocalJuris presents candidate important points for the advocate to confirm, correct, reject or mark for further review.
+**B. Extracted-information review:** LocalJuris presents candidate important points, source-linked findings and possible gaps for the advocate to confirm, correct, reject or mark for further review.
 
 One confirmation does not replace the other.
 
 ### 6.2 Candidate information
-Candidate points may include:
-- parties, persons, organisations and roles;
-- dates, events and date types;
-- amounts, transactions and account references;
-- agreements, obligations and conditions;
-- admissions, denials and factual assertions;
-- claims, issues, reliefs and document references;
-- evidence potentially supporting or qualifying an issue.
+Candidate points may include parties, persons, roles, dates and date types, events, amounts, transactions, agreements, obligations, admissions, denials, claims, issues, reliefs, document references and evidence potentially supporting or qualifying an issue.
 
-### 6.3 Review actions
-For each candidate point, the advocate can:
-- confirm;
-- correct;
-- reject;
-- mark for further review; or
-- add a point the engine may have missed.
+### 6.3 Review actions and advocate-provided records
+For each candidate point or finding, the advocate can confirm, correct, reject, mark for further review, add a point the engine may have missed, or enter a written explanation, instruction, clarification or additional factual information.
 
-Display the source passage and page alongside the candidate point. Preserve the candidate, the advocate's action, any correction and the resulting reviewed record in a local audit trail.
+Advocate instructions are text-only in the MVP. The advocate enters them directly during Human Verification. LocalJuris does not record or store voice notes or audio files, and does not require speech-to-text infrastructure.
 
-### 6.4 Status model
+Every submitted instruction or explanation becomes a distinct **Advocate-Provided Record** in the same matter's Document Registry. It must include:
+- unique record ID and matter ID;
+- original text exactly as entered;
+- author and creation timestamp;
+- record type (instruction, explanation, correction, clarification or additional information);
+- links to relevant documents, passages, candidate points, events or findings where known;
+- review/status history and any later superseding or clarifying record.
+
+The system may create a structured interpretation to support retrieval, but must preserve the original text and must not present the engine's interpretation as the advocate's exact words. A new instruction must not overwrite an earlier one. Corrections and clarifications are appended with links to the earlier record.
+
+### 6.4 Matter Fact Ledger and provenance
+The Matter Fact Ledger is a structured, linked view of the matter's evolving information, not a substitute for the Document Registry. It connects:
+- documentary assertions and source passages;
+- advocate-provided statements and instructions;
+- engine-generated candidate findings and inferences;
+- advocate review decisions and professional determinations;
+- events, issues, evidence links, discrepancies and missing-document records.
+
+Every item retains its source type and provenance. An advocate-provided explanation is not documentary evidence merely because it has been saved in the registry. Advocate confirmation that a document records an assertion does not establish that the assertion is objectively true.
+
+### 6.5 Status model
 - **Unreviewed candidate:** extracted but not reviewed.
 - **Pending verification:** uncertainty or quality warning requires review.
-- **Advocate-confirmed:** the advocate confirms that the point accurately represents what the cited source says.
-- **Corrected by advocate:** the advocate edits the representation; retain the original candidate and correction history.
+- **Advocate-confirmed source representation:** the advocate confirms that a point accurately represents what the cited source says.
+- **Advocate-provided information:** text entered by the advocate; not automatically documentary proof or an objectively established fact.
+- **Corrected by advocate:** retain the original candidate and correction history.
 - **Rejected:** not accepted for the confirmed case-information layer.
 - **Further review required:** unresolved.
 
-Advocate confirmation means that the point has been reviewed as a representation of the source. It does not prove that the source statement is objectively true. For example, confirming that a deed records a payment amount does not independently establish that payment actually occurred.
+### 6.6 Interactive discrepancy investigation
+When the engine identifies a discrepancy or evidence gap, it should explain the difference, cite the relevant passages, and ask focused clarification questions. For example, if an agreement records ₹10 lakh but identified payment evidence totals ₹8 lakh, the engine should search the entire processed registry for related payments, adjustments, expenses, correspondence and alternative descriptions before or alongside asking the advocate for clarification.
 
-### 6.5 Neutral discrepancy and verification language
-LocalJuris must not accuse the advocate, client or another person of error or misconduct. Use neutral wording such as:
+The advocate may state that an additional document exists, that a payment was made separately, that an adjustment was agreed, or that the balance remained unpaid. LocalJuris records the explanation, searches existing records where directed, and keeps documentary support and advocate-provided context distinct. It must not treat an explanation as proof or mark a discrepancy resolved solely because an explanation was entered.
+
+### 6.7 Neutral discrepancy and verification language
+Use neutral wording such as:
 - "The dates stated in these records differ. Please review and confirm."
 - "The amounts in these documents do not match. Please verify."
-- "No supporting document was found in the uploaded case file. Please check whether further material is available."
-- "This information differs from the documentary record. Please review and clarify."
+- "No supporting document was found in the current matter record. Please check whether further material is available."
+- "The advocate-provided explanation has not yet been matched to supporting documentary material."
 - "The extracted text may be inaccurate. Please compare it with the original."
 
 These are prompts for verification, not conclusions.
@@ -170,14 +182,19 @@ Draft comparison is a controlled assistance workflow: a draft is compared with t
 
 ## 8. Case Intelligence rules
 
-- Use matter-scoped, advocate-confirmed information as the primary factual layer.
-- Unreviewed candidates may be shown only when clearly labelled as unverified suggestions; never silently present them as confirmed facts.
-- Preserve source statements, allegations, advocate-confirmed source representations, inferences, contradictions and missing material as distinct categories.
-- Cite source document and page/passage for material answers.
-- Show contrary sources and unresolved differences where identified.
-- State when the file does not contain enough information to answer.
-- Do not invent facts, quotations, page references, authorities, missing content or legal rules.
-- Do not equate confirmation of a document statement with proof that the statement is true.
+- Treat the current, successfully processed Document Registry as the primary matter-information repository. It includes uploaded documents and advocate-provided written records.
+- Retrieve relevant records from the current registry for each question. Do not use stale matter summaries when new documents, instructions or corrections have been added.
+- Process each new or replaced record and incrementally refresh affected indexes, facts, chronology, findings and links. Do not reprocess unchanged documents unnecessarily for every question.
+- Distinguish uploaded documentary sources, advocate-provided records, engine-generated findings, inferences and professional determinations in every relevant answer.
+- Use advocate-confirmed source representations as reviewed information, while preserving the fact that confirmation does not prove the underlying assertion true.
+- Advocate-provided instructions are relevant context, not documentary proof. Quote or accurately summarise them with clear attribution when material to the answer.
+- Unreviewed candidates may be shown only when clearly labelled as unverified suggestions.
+- Preserve allegations, source statements, contrary evidence, discrepancies and missing material as distinct categories.
+- Cite source document, document date where available, and page/passage for material documentary answers. Identify advocate-provided record IDs and dates when relying on those records.
+- Show relevant document chronology, remarks, contrary sources and unresolved differences where they affect the answer.
+- State when the current registry does not contain enough information to answer.
+- Never invent facts, quotations, dates, page references, authorities, missing content or legal rules.
+- Do not silently resolve a conflict by choosing one source or by preferring an advocate instruction.
 - Do not make a legal determination, assign credibility, infer dishonesty or predict an outcome.
 - The advocate remains responsible for factual and legal conclusions.
 
@@ -224,9 +241,10 @@ Do not choose a full framework or AI stack before proving the browser capabiliti
 1. Browser file access and native text extraction.
 2. Local persistence: save, close/reopen, backup and restore.
 3. Source-page/passage provenance.
-5. Deterministic extraction and human review workflow.
-6. Search, chronology and comparison.
-7. Grounded Case Intelligence feasibility.
+4. Deterministic extraction, registry metadata and human review workflow.
+5. Search, chronology, remarks and comparison.
+6. Advocate-provided text records and registry updates.
+7. Grounded Case Intelligence feasibility over the current registry.
 8. Incremental processing and interrupted-job recovery.
 9. Privacy/network inspection.
 
@@ -262,18 +280,25 @@ Do not claim "100% secure", "permanent storage" or "impossible to leak". Make on
 ## 13. Initial data model
 
 - **Matter:** local workspace and user-defined context.
+- **DocumentRegistryRecord:** common registry identity, matter ID, record type (uploaded source document or advocate-provided text record), title, creation/import timestamp, author/source attribution, status and links.
 - **SourceDocument:** original file identity, hash, filename, size, import date and source type.
 - **DocumentVersion:** converted/replacement file linked to the original, with its own hash and review status.
+- **DocumentMetadata:** document title, document date, date type (execution, issue, receipt, filing, occurrence or other), date certainty, category, parties/persons, subject and remarks.
+- **DocumentRemark:** engine-generated or advocate-provided remark, author/source, timestamp and linked document.
+- **AdvocateProvidedRecord:** immutable original text, record type, author, timestamp, related documents/passages/facts/events/findings and supersession/clarification links.
 - **Page:** page number, extraction state and quality warnings.
 - **Extraction:** extracted text, method, version, timestamp and quality metadata.
 - **Passage:** source-linked text segment with page and offsets/region where available.
 - **CandidatePoint:** extracted party, date, amount, event, assertion, obligation or other candidate information.
 - **VerificationDecision:** advocate action, timestamp, correction, note and prior candidate reference.
-- **ConfirmedPoint:** advocate-reviewed representation linked to one or more passages.
-- **Finding:** possible discrepancy, omission, ambiguity or issue with supporting and contrary sources.
+- **MatterFact:** structured assertion or event with source classification, status, links to supporting/contrary records and review history.
+- **Finding:** possible discrepancy, omission, ambiguity or issue with supporting and contrary sources, status and resolution history.
 - **Event:** candidate/confirmed chronology item with date role, precision, uncertainty and provenance.
+- **IndexEntry:** searchable/indexed representation tied to a registry record and processing version.
 - **Job:** processing state, progress, cancellation and error metadata.
 - **AuditEvent:** local record of user and processing actions without storing sensitive passage text unnecessarily.
+
+The Document Registry is the unified repository; the Matter Fact Ledger, chronology, evidence map and issue register are linked, derived views that must retain references to registry records and source passages.
 
 ## 14. MVP acceptance gates
 
