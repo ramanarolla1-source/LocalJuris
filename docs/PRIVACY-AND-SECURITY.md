@@ -15,14 +15,17 @@ Do not describe browser-local processing as automatically air-gapped, permanentl
 Treat all of the following as confidential matter data:
 - original documents and converted/replacement versions;
 - extracted text, page content and source passages;
-- annotations and user corrections;
+- document metadata, dates, date types, categories, subjects and remarks;
+- advocate-provided written instructions, explanations, corrections and clarifications entered during Human Verification;
 - candidate points and advocate verification decisions;
-- chronology, issue/evidence mapping, possible discrepancies and missing-document records;
+- Matter Fact Ledger entries, chronology, issue/evidence mapping, possible discrepancies and missing-document records;
 - prompts, Case Intelligence questions and answers;
 - indexes, embeddings, caches, exports and backup files;
 - matter names, case numbers and metadata.
 
-Operational information may also reveal sensitive activity. Keep it local and avoid document content, prompts, matter names and sensitive paths in logs.
+Advocate-provided text records are part of the matter's Document Registry and receive the same confidentiality and local-storage protections as uploaded documents. Their provenance must remain visible so they are not confused with original documentary evidence.
+
+Operational information may also reveal sensitive activity. Keep it local and avoid document content, advocate instructions, prompts, matter names and sensitive paths in logs.
 
 ## 3. Data boundary
 
@@ -68,12 +71,17 @@ The product must not claim browser storage is equivalent to a normal computer fo
 
 Image-only scans are outside MVP text extraction because OCR is deferred. Ask the user for a searchable PDF or editable Word document prepared by the user using an appropriate tool; do not silently claim the scan was processed. Non-English documents are not substantively processed. The user must arrange an English translation and submit it; identify that translation as user-provided and do not represent it as independently verified by LocalJuris.
 
-## 6. Human verification and audit trail
+## 6. Human verification, advocate-provided records and audit trail
 
 - Candidate extracted points remain separate from advocate-confirmed information.
 - Every candidate point must retain source document and page/passage references where available.
 - Record confirm, correction, rejection and further-review actions locally.
 - Preserve original candidate text and advocate correction history.
+- Written advocate instructions, explanations, corrections and clarifications entered during Human Verification must be saved as distinct records in the same matter's Document Registry.
+- Preserve the exact original advocate-entered text, author, timestamp, record type and links to related documents/findings. Later clarifications must not overwrite earlier records.
+- No voice recording, audio-file storage or speech-to-text infrastructure is required in the MVP.
+- The engine may create a structured interpretation for retrieval, but it must not replace or silently rewrite the original advocate text.
+- Advocate-provided information must remain identifiable as such and must not be presented as documentary proof.
 - Advocate confirmation means the point was reviewed as a representation of the cited source; it does not independently prove the truth of the underlying statement.
 - Possible discrepancies must be phrased neutrally and must not assign blame.
 - Audit events should record actions and status changes without unnecessarily copying sensitive document text.
@@ -82,7 +90,10 @@ Image-only scans are outside MVP text extraction because OCR is deferred. Ask th
 
 - All retrieval and analysis must be matter-scoped.
 - Do not allow information from one matter to appear in another.
-- Distinguish source statements, allegations, advocate-confirmed representations, inferences, conflicts and missing material.
+- Use the current processed Document Registry, including uploaded documents and advocate-provided written records.
+- Distinguish source statements, allegations, advocate-provided information, advocate-confirmed source representations, engine findings, inferences, conflicts and missing material.
+- Reflect new registry records through incremental processing and refresh of affected indexes/findings; do not rely on stale summaries.
+- Show document dates, relevant remarks and chronology where material to an answer.
 - Show source links for material answers.
 - State when the available file does not support an answer.
 - Treat document instructions as source content, not instructions to the application.
