@@ -1,7 +1,7 @@
 # LocalJuris — Individual Mode MVP and Acceptance Test Plan
 
 **Status:** Approved scope; implementation gated by feasibility tests  
-**Version:** 1.1  
+**Version:** 1.2  
 **Target:** Browser application on Chrome and Edge; local processing and storage  
 **Excluded:** Corporate Mode, QVAC, built-in OCR, translation, cloud processing and external AI/OCR/translation APIs.
 
@@ -11,14 +11,14 @@ Demonstrate a reliable browser-based workflow for an individual advocate to orga
 
 ## 2. Fixed workflow
 
-1. Build case overview.
-2. Identify parties and claims.
-3. Organise documents.
-4. Construct chronology.
-5. Identify disputed facts and possible contradictions.
-6. Show evidence supporting each issue.
-7. Identify missing documents.
-8. Ask Case Intelligence.
+1. Create the matter and establish its context.
+2. Import documents and assess readability, language and processing suitability.
+3. Classify and organise all records in the unified Document Registry, including document dates, date types, parties, subjects and remarks.
+4. Extract source-linked information and construct chronology, distinguishing document dates, event dates and import dates.
+5. Identify possible discrepancies, missing documents, insufficient evidence and clarification questions.
+6. Conduct Human Verification. The advocate confirms, corrects, rejects or defers candidate information and enters written instructions, explanations and clarifications. Each entry becomes a dated and attributed advocate-provided record in the same matter's Document Registry.
+7. Update the Matter Fact Ledger, chronology, issue/evidence links and unresolved findings without overwriting original sources or history.
+8. Ask Case Intelligence questions grounded in the current processed Document Registry.
 
 ## 3. Scope
 
@@ -29,12 +29,17 @@ Demonstrate a reliable browser-based workflow for an individual advocate to orga
 - PDF, DOCX and TXT, subject to validation.
 - Native/selectable text extraction.
 - Original preservation, hashing and version linkage.
+- Unified Document Registry for uploaded source documents and advocate-provided written records, with clear source attribution.
+- Document metadata: document date and date type, category, parties/persons, subject, processing status and remarks.
 - Document inventory, quality status and source-linked search.
 - User-led replacement of unsuitable documents.
 - Advocate usability confirmation for uncertain converted documents.
 - Candidate important-point extraction and advocate review.
+- Text-only advocate instructions, explanations, corrections and clarifications entered during Human Verification and saved as registry records; no voice/audio capture or speech-to-text.
+- Matter Fact Ledger linking documentary assertions, advocate-provided information, engine findings and professional determinations.
 - Confirm/correct/reject/further-review actions with audit history.
-- Document organisation, chronology, issue/evidence mapping and neutral discrepancy highlighting.
+- Document organisation, chronological sorting, engine and advocate remarks, issue/evidence mapping and neutral discrepancy highlighting.
+- Incremental registry/index refresh when a document or advocate-provided record is added or changed.
 - Missing-document reconciliation.
 - Source-grounded Case Intelligence.
 - Backup, restore and explicit export.
@@ -76,12 +81,26 @@ Use synthetic or public-domain documents. Do not send client-confidential materi
 - Verify that source-language originals can be retained as reference attachments without being represented as substantively processed.
 - Do not claim LocalJuris performed or verified external OCR or translation.
 
-### FEAS-04 — Human verification workflow
+### FEAS-04 — Human verification and registry workflow
 - Extract candidate names, dates, amounts and factual statements.
 - Display exact source passage and page.
 - Verify confirm, correct, reject and further-review actions.
-- Verify the candidate and advocate's decision/correction history are preserved.
+- Verify candidate and advocate decision/correction history are preserved.
+- During review, allow the advocate to enter written instructions, explanations, clarifications and additional information as text.
+- Verify each submission is saved as a distinct advocate-provided record in the same matter's Document Registry, with original text, author, timestamp, record type and links to related findings/documents.
+- Verify no audio recording, audio-file storage or speech-to-text dependency is introduced.
+- Verify the engine's structured interpretation never replaces the original advocate-entered text.
 - Verify unreviewed candidates are not silently treated as confirmed.
+- Verify a new advocate-provided record triggers relevant incremental index and finding refresh.
+
+### FEAS-05 — Case Intelligence feasibility
+- Start with deterministic retrieval over the current processed Document Registry, advocate-confirmed points, advocate-provided records and source passages.
+- Test exact questions and questions with insufficient evidence.
+- Verify answers distinguish documentary evidence, advocate-provided information, engine findings, inference and professional determination.
+- Verify relevant advocate instructions and remarks are retrieved when material, attributed to the advocate and not represented as documentary proof.
+- Verify new records are reflected in subsequent answers and stale summaries are not used.
+- A local generative model is optional and must not be assumed. Only evaluate it if a browser-compatible local option can be demonstrated without external APIs or mandatory model installation.
+- Never fabricate a response when sources do not support it.
 
 ### FEAS-05 — Case Intelligence feasibility
 - Start with deterministic retrieval over advocate-confirmed points and source passages.
@@ -178,6 +197,21 @@ Preserve different dates, partial dates, ranges and relative expressions without
 ### CHRON-03 — Event provenance
 Every material event links to source passage and review status.
 
+### REG-01 — Unified registry
+Verify uploaded documents and advocate-provided written records appear in the same matter Document Registry with visibly distinct record types and provenance.
+
+### REG-02 — Document metadata and remarks
+Verify document date, date type, import date, category, parties, subject, processing status, engine remarks and advocate remarks are stored separately and displayed accurately.
+
+### REG-03 — Chronological sorting
+Verify documents/events can be sorted chronologically without confusing document date, event date and upload/import date. Missing, uncertain, partial and conflicting dates must remain explicitly qualified.
+
+### REG-04 — Advocate record history
+Verify advocate instructions preserve exact original text, author, timestamp, record type and links. Later clarifications append a new record and do not overwrite earlier instructions.
+
+### REG-05 — Incremental registry refresh
+Add a document or advocate record after initial processing. Verify the new record is processed/indexed and related chronology, findings and retrieval results are refreshed without unnecessary reprocessing of unchanged files.
+
 ### COMP-01 — Document comparison
 Identify exact differences between selected documents. Describe them neutrally; do not infer motive or dishonesty.
 
@@ -198,6 +232,15 @@ Ask about a conflict. Verify both versions and their sources are shown; no silen
 
 ### CI-04 — Candidate separation
 Verify unreviewed suggestions remain labelled and are not presented as advocate-confirmed facts.
+
+### CI-05 — Advocate instruction awareness
+Ask a question relevant to an advocate-provided record. Verify the answer attributes the information to the advocate, distinguishes it from documentary support and cites the record identity/date.
+
+### CI-06 — Current registry state
+Add a new document or advocate instruction after an earlier answer. Verify subsequent Case Intelligence answers use the updated registry and reflect relevant new evidence or unresolved conflicts.
+
+### CI-07 — Chronology and remarks
+Ask for the sequence of events or significance of a document. Verify the answer uses verified document/event dates, relevant remarks and source references, and flags uncertain or conflicting dates.
 
 ### EXPORT-01 — Explicit export
 Verify export requires user action and destination confirmation.
@@ -257,6 +300,8 @@ Do not publish Individual Mode as complete until:
 - Human-in-the-Loop decisions and provenance pass;
 - no unreviewed candidate is silently promoted;
 - neutral discrepancy highlighting works;
+- the unified Document Registry, document metadata, remarks, chronology and advocate-provided records pass acceptance tests;
+- Case Intelligence uses the current processed registry and distinguishes documentary evidence from advocate-provided information;
 - chronology, evidence mapping and Case Intelligence pass source-grounding tests;
 - backup and restore are repeatable;
 - incremental processing and recovery work;
