@@ -8,21 +8,25 @@ LocalJuris is a browser-based legal document organisation and intelligence appli
 
 - **Individual advocate first:** the current release is for one advocate working on one device.
 - **Local processing:** case documents and derived matter information remain on the user's device during processing.
-- **Human-in-the-Loop verification:** extracted points are reviewed by the advocate before being treated as confirmed case information.
+- **Unified matter record:** uploaded documents and advocate-provided written records entered during Human Verification are maintained in one matter-scoped Document Registry, with their sources clearly distinguished.
+- **Chronology and remarks:** document dates, date types, engine remarks and advocate remarks help explain each record's place and significance in the matter.
+- **Human-in-the-Loop verification:** extracted points and advocate-provided records are reviewed and retained with provenance and history.
 - **Neutral verification:** highlight possible discrepancies and matters requiring review; do not accuse or assign blame.
 - **Evidence traceability:** material points and findings link to source documents and page/passages where available.
 - **Measured claims:** browser storage, language support, document-size limits and privacy properties must be demonstrated by tests.
 
 ## Fixed Individual Mode workflow
 
-1. Build case overview.
-2. Identify parties and claims.
-3. Organise documents.
-4. Construct chronology.
-5. Identify disputed facts and possible contradictions.
-6. Show evidence supporting each issue.
-7. Identify missing documents.
-8. Ask Case Intelligence.
+1. Create the matter and establish its context.
+2. Import documents and assess readability, language and processing suitability.
+3. Classify and organise documents in the Document Registry, recording document dates, date types, categories, parties, subjects and remarks.
+4. Extract source-linked information and construct a chronology that distinguishes document dates from event dates.
+5. Identify possible discrepancies, missing documents, insufficient evidence and clarification questions.
+6. Conduct Human Verification. The advocate may confirm, correct, reject or defer candidate information and enter written explanations, instructions and additional information. Each advocate-provided entry is saved as a clearly identified record in the same matter's Document Registry.
+7. Update the Matter Fact Ledger, chronology, issue/evidence links and unresolved findings without overwriting source records or review history.
+8. Ask Case Intelligence questions grounded in the current Document Registry and its processed, indexed records.
+
+Case Intelligence must distinguish uploaded documentary sources, advocate-provided records, engine findings, inferences and professional determinations. It must cite sources and disclose unresolved or unsupported matters.
 
 ## Current scope
 
